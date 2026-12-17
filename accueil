@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio d'Axel, chef opérateur, assistant caméra et réalisateur de clips et films. Lille et Paris.">
+<title>Axel, chef op et réalisateur</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cinzel:wght@500;600&family=Manufacturing+Consent&display=swap">
+<style>
+/* Concept : un manuscrit de chevalier filmé de nuit. Noir encre, texte os, un seul rouge de rubrique. Blason en monogramme, filets doubles, lettrine, et les projets en frise horizontale façon tapisserie, comme une bande de pellicule. Le grain rappelle la photocopie de flyer. */
+:root {
+  --bg: #0b0b0c;
+  --surface: #131314;
+  --line: #2d2b29;
+  --line-strong: #4a4641;
+  --fg: #e9e5da;
+  --muted: #9d988c;
+  --rubric: #c23b2e;
+  --chomsky: "Manufacturing Consent", "UnifrakturCook", Georgia, serif;
+  --body: "Cinzel", Georgia, serif;
+  --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 18px/1.6 var(--serif); margin: 0; position: relative; }
+body::after { content: ""; position: fixed; inset: 0; background-image: var(--grain); opacity: .05; pointer-events: none; z-index: 5; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible, .frieze:focus-visible { outline: 2px solid var(--rubric); outline-offset: 3px; }
+.label { font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.diamond { display: inline-block; width: 8px; height: 8px; border: 1px solid var(--rubric); transform: rotate(45deg); flex: none; }
+.ornament { display: flex; align-items: center; gap: 14px; margin: 22px 0; max-width: 460px; }
+.ornament::before, .ornament::after { content: ""; height: 1px; background: var(--line-strong); flex: 1; }
+
+.roles span, .cta, details.kit summary, details.kit dt, .thumb > span, .mail, .ctrl button { font-family: var(--body); }
+
+/* navigation */
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; flex-wrap: wrap; }
+.blason { display: block; width: 40px; height: 48px; }
+.blason path { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.blason text { font-family: var(--chomsky); fill: var(--fg); font-size: 28px; }
+.nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav a.l { text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.nav a.l:hover { color: var(--fg); border-color: var(--rubric); }
+
+/* hero */
+.hero { padding-block: 16px 72px; }
+.frame { position: relative; aspect-ratio: 2.39 / 1; min-height: 200px; background: radial-gradient(110% 150% at 50% 0%, #1f1f21, #0c0c0d 72%); border: 3px double var(--line-strong); overflow: hidden; display: flex; align-items: flex-end; }
+.frame::before, .frame::after { content: ""; position: absolute; width: 20px; height: 20px; border: 1px solid var(--fg); opacity: .8; }
+.frame::before { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.frame::after { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+.hud { position: absolute; top: 14px; right: 18px; display: flex; gap: 14px; align-items: center; }
+.rec { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); }
+.rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--rubric); animation: blink 1.6s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.play { position: absolute; inset: 0; display: grid; place-items: center; }
+.play b { width: 76px; height: 76px; border-radius: 50%; border: 1.5px solid var(--fg); display: grid; place-items: center; background: rgba(11, 11, 12, .55); }
+.play b::after { content: ""; border-left: 18px solid var(--fg); border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 5px; }
+.foot-hud { position: relative; z-index: 1; width: 100%; padding: 14px 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.eyebrow { margin: 36px 0 0; color: var(--rubric); }
+.hero h1 { font-family: var(--chomsky); font-weight: 400; line-height: 1.05; letter-spacing: 0; font-size: clamp(80px, 22vw, 260px); margin: 4px 0 0; }
+.roles { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.roles span { font-weight: 500; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 18px; }
+.roles span + span::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--rubric); transform: rotate(45deg); }
+.pitch { max-width: 56ch; color: var(--muted); margin: 0; }
+.cta { display: inline-block; margin-top: 28px; padding: 14px 24px; border: 1px solid var(--fg); color: var(--fg); font-weight: 500; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.cta:hover { border-color: var(--rubric); background: var(--rubric); }
+
+/* sections */
+section { padding-block: 64px; border-top: 3px double var(--line); }
+.sec-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+h2 { font-family: var(--chomsky); font-weight: 400; font-size: clamp(44px, 8vw, 84px); line-height: 1.1; margin: 0; letter-spacing: 0; }
+.sec-head .label { display: inline-flex; align-items: center; gap: 12px; }
+
+/* frise des projets */
+.ctrl { display: flex; gap: 8px; align-items: center; }
+.ctrl button { width: 44px; height: 44px; background: none; color: var(--fg); border: 1px solid var(--line-strong); font-size: 18px; cursor: pointer; }
+.ctrl button:hover { border-color: var(--rubric); color: var(--rubric); }
+.frieze { display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; align-items: flex-start; padding-block: 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.card { flex: 0 0 min(88%, 540px); min-width: 0; scroll-snap-align: start; }
+.thumb { aspect-ratio: 2.39 / 1; background: linear-gradient(135deg, #1c1c1e, #101011); border: 3px double var(--line-strong); position: relative; display: grid; place-items: center; }
+.thumb > span { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 8px; }
+.card:hover .thumb { border-color: var(--rubric); }
+.vid { display: block; text-decoration: none; }
+.embed { aspect-ratio: 16 / 9; border: 3px double var(--line-strong); background: #000; }
+.embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.thumb.live { background: radial-gradient(120% 140% at 20% 0%, #2a2a2d, #0f0f10 75%); }
+.thumb.live > span { position: absolute; left: 14px; bottom: 10px; padding: 0; text-align: left; color: var(--fg); }
+.play.sm b { width: 52px; height: 52px; }
+.play.sm b::after { border-left-width: 13px; border-top-width: 8px; border-bottom-width: 8px; margin-left: 4px; }
+.card h3 { font-family: var(--chomsky); font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: 0; margin: 14px 0 4px; }
+.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+details.kit { margin-top: 12px; border-top: 1px solid var(--line); }
+details.kit summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg); }
+details.kit summary::-webkit-details-marker { display: none; }
+details.kit summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--rubric); transition: transform .2s; }
+details.kit[open] summary::after { transform: rotate(45deg); }
+details.kit summary:hover { color: var(--rubric); }
+details.kit dl { margin: 0 0 8px; }
+details.kit dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 16px; }
+details.kit dt { font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+details.kit dd { margin: 0; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.note { margin-top: 24px; border: 1px dashed var(--line-strong); padding: 14px 16px; color: var(--muted); font-size: 16px; }
+
+/* services */
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); border: 3px double var(--line); }
+.svc { padding: 28px 24px; min-width: 0; border-left: 1px solid var(--line); }
+.svc:first-child { border-left: 0; }
+.svc .diamond { margin-bottom: 14px; }
+.svc h3 { font-family: var(--chomsky); font-weight: 400; font-size: 36px; line-height: 1.1; margin: 0 0 8px; letter-spacing: 0; }
+.svc p { margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 620px) { .svc { border-left: 0; border-top: 1px solid var(--line); } .svc:first-child { border-top: 0; } }
+
+/* à propos */
+.about { max-width: 62ch; }
+.about p { margin: 0 0 16px; max-width: 58ch; }
+.about p:first-child::first-letter { font-family: var(--chomsky); float: left; font-size: 5.4em; line-height: .8; padding: 6px 12px 0 0; color: var(--rubric); }
+.facts { list-style: none; margin: 0; padding: 0; border-top: 3px double var(--line-strong); }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts li b { font-weight: 500; text-align: right; }
+@media (max-width: 760px) { .about { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+
+/* contact */
+.contact h2 { font-size: clamp(40px, 6vw, 64px); }
+.mail { display: inline-block; font-weight: 500; font-size: clamp(15px, 2.6vw, 22px); letter-spacing: .08em; text-transform: uppercase; margin-top: 20px; word-break: break-word; border-bottom: 1px solid var(--rubric); padding-bottom: 4px; }
+.contact-lines { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 18px; }
+.copy { display: block; margin-top: 22px; background: none; color: var(--fg); border: 1px solid var(--fg); padding: 11px 18px; font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.copy:hover { background: var(--rubric); border-color: var(--rubric); }
+footer { padding-block: 32px 40px; border-top: 3px double var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .rec i { animation: none; } details.kit summary::after { transition: none; } .frieze { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Navigation">
+    <a href="#top" aria-label="Axel, retour en haut">
+      <svg class="blason" viewBox="0 0 40 48" role="img" aria-hidden="true"><path d="M3 3h34v21c0 10-8 16-17 21C11 40 3 34 3 24Z"/><text x="20" y="32" text-anchor="middle">A</text></svg>
+    </a>
+    <ul>
+      <li><a class="l label" href="#projets">Projets</a></li>
+      <li><a class="l label" href="#services">Services</a></li>
+      <li><a class="l label" href="#apropos">À propos</a></li>
+      <li><a class="l label" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="frame" role="img" aria-label="Emplacement du showreel">
+      <div class="hud label"><span class="rec"><i></i>REC</span><span>24 fps</span><span>2.39:1</span></div>
+      <div class="play"><b></b></div>
+      <div class="foot-hud label"><span>Showreel 2026</span><span id="tc">00:00:00:00</span></div>
+    </div>
+    <p class="eyebrow label">Clips &amp; films</p>
+    <h1>Axel</h1>
+    <div class="ornament" aria-hidden="true"><span class="diamond"></span></div>
+    <div class="roles"><span>Chef op</span><span>Assistant caméra</span><span>Réalisateur</span></div>
+    <div class="ornament" aria-hidden="true"><span class="diamond"></span></div>
+    <p class="pitch">Je réalise et je cadre des clips et des films. Du plan à l'étalonnage, je garde la main sur l'image.</p>
+    <a class="cta" href="#contact">Me contacter</a>
+  </header>
+
+  <section id="projets">
+    <div class="sec-head">
+      <h2>Projets</h2>
+      <div class="ctrl"><span class="label">Fais défiler</span><button type="button" id="prev" aria-label="Projet précédent">←</button><button type="button" id="next" aria-label="Projet suivant">→</button></div>
+    </div>
+    <div class="frieze" id="frieze" tabindex="0" aria-label="Frise des projets, flèches gauche et droite pour défiler">
+      <article class="card"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/9c0VNxxMUEM" title="Pied d'biche, Altaïr" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>Pied d'biche</h3><div class="meta label"><span>Altaïr · Réalisation, cadre</span><span>2026</span></div><details class="kit"><summary>Matériel et détails</summary><dl><div><dt>Caméra</dt><dd>Sony A6500</dd></div><div><dt>Optiques</dt><dd>Sigma 18-50 mm f/2.8, sur tout le clip</dd></div><div><dt>Étalonnage</dt><dd>Axel, DaVinci Resolve Studio</dd></div></dl></details></article>
+      <article class="card"><div class="thumb"><span>Image du clip à ajouter</span></div><h3>Clip, titre à venir</h3><div class="meta label"><span>Réalisation</span><span>Année</span></div><details class="kit"><summary>Matériel et détails</summary><dl><div><dt>Caméra</dt><dd>À compléter</dd></div><div><dt>Optiques</dt><dd>À compléter</dd></div><div><dt>Étalonnage</dt><dd>À compléter</dd></div></dl></details></article>
+      <article class="card"><div class="thumb"><span>Image du film à ajouter</span></div><h3>Court métrage, titre à venir</h3><div class="meta label"><span>Assistant caméra</span><span>Année</span></div><details class="kit"><summary>Matériel et détails</summary><dl><div><dt>Caméra</dt><dd>À compléter</dd></div><div><dt>Optiques</dt><dd>À compléter</dd></div><div><dt>Étalonnage</dt><dd>À compléter</dd></div></dl></details></article>
+    </div>
+    <p class="note">Les deux dernières cartes sont des emplacements. Envoie-moi tes projets (titre, ton rôle, année, lien) et je les remplace.</p>
+  </section>
+
+  <section id="services">
+    <div class="sec-head"><h2>Ce que je fais</h2></div>
+    <div class="services">
+      <div class="svc"><span class="diamond"></span><h3>Chef opérateur</h3><p>Lumière, cadre, mouvement. Je traduis l'intention du réalisateur en image, du repérage à l'étalonnage.</p></div>
+      <div class="svc"><span class="diamond"></span><h3>Assistant caméra</h3><p>Point, chargement, matériel, rapports. La caméra est prête avant que l'équipe le soit.</p></div>
+      <div class="svc"><span class="diamond"></span><h3>Réalisation de clips</h3><p>Du concept au montage. Je viens du rap, je pense l'image avec le son.</p></div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="sec-head"><h2>À propos</h2></div>
+    <div class="about">
+      <div>
+        <p>Je suis Axel, vidéaste. La culture hip-hop est ce qui m'a mis une caméra dans les mains : les clips, les freestyles filmés dans la rue, l'image qui porte le son.</p>
+        <p>Je réalise, je cadre et j'assiste sur des tournages de clips et de films. Je fais aussi partie du collectif BARZ RECORDS, avec qui je tourne mes propres projets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>On tourne ?</h2>
+    <span class="mail" id="mail">axelcauchy1@gmail.com</span>
+    <div class="contact-lines label"><span>Instagram : @cauchy.axel</span><span>Disponible : Lille et Paris</span></div>
+    <button class="copy" id="copy" type="button">Copier l'adresse</button>
+  </section>
+
+  <footer class="label"><span>© 2026 Axel</span><span>Clips · Films · Image</span></footer>
+</div>
+
+<script>
+(function () {
+  var tc = document.getElementById('tc'), t0 = Date.now(), fps = 24;
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var f = Math.floor((Date.now() - t0) / 1000 * fps), s = Math.floor(f / fps);
+    tc.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ':' + pad(f % fps);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick, 1000 / fps);
+
+  var fr = document.getElementById('frieze');
+  function step(dir) {
+    var card = fr.querySelector('.card');
+    var w = card ? card.getBoundingClientRect().width + 28 : 400;
+    fr.scrollBy({ left: dir * w, behavior: 'smooth' });
+  }
+  document.getElementById('prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('next').addEventListener('click', function () { step(1); });
+  fr.addEventListener('keydown', function (e) {
+    if (e.target !== fr) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function () {
+    var txt = document.getElementById('mail').textContent;
+    function done() { btn.textContent = 'Adresse copiée'; setTimeout(function () { btn.textContent = "Copier l'adresse"; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Adresse sélectionnée';
+    }
+    try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
