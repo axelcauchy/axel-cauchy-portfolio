@@ -80,6 +80,7 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .go .play { background: rgba(11, 11, 12, .6); }
 .stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .stills.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mosaic > :first-child { grid-area: span 2 / span 2; height: 100%; object-fit: cover; }
 .stills img { outline: 1px solid var(--line); outline-offset: -1px; }
 .stills figure { margin: 0; }
 .film article + article { margin-top: 110px; }
@@ -137,6 +138,8 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   .go { left: 14px; bottom: 14px; gap: 12px; }
   .go .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .stills { gap: 8px; margin-top: 8px; }
+  .stills.mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mosaic > :first-child { grid-area: span 1 / span 2; height: auto; }
   .film article + article { margin-top: 76px; }
   .stills .label { font-size: 11px; letter-spacing: .04em; }
   .kit .axis { gap: 0 16px; }
@@ -175,6 +178,10 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     <h2>Projets</h2>
     <article>
     <a class="card" data-yt="9c0VNxxMUEM" data-name="Pied d'biche, Altaïr" href="https://www.youtube.com/watch?v=9c0VNxxMUEM" target="_blank" rel="noopener"><img src="images/pied-de-biche.jpg" srcset="images/pied-de-biche-800.jpg 800w, images/pied-de-biche.jpg 1600w" sizes="(max-width: 952px) calc(100vw - 38px), 914px" loading="lazy" decoding="async" width="1600" height="1200" alt="Altaïr de profil sous un ciel bleu, filmé au caméscope par whyactingfool, de dos au premier plan"><span class="go"><span class="play" aria-hidden="true"></span><span class="label">Voir le clip</span></span></a>
+    <div class="stills two">
+      <figure><img src="images/pied-de-biche-4.jpg" loading="lazy" decoding="async" width="1000" height="750" alt="Altaïr en capuche, assis dans les transports, filmé au caméscope par whyactingfool au premier plan"><figcaption class="label">A6500</figcaption></figure>
+      <figure><img src="images/pied-de-biche-5.jpg" loading="lazy" decoding="async" width="1000" height="750" alt="Gros plan sur l'écran du caméscope, où l'on voit Altaïr de profil sous sa capuche"><figcaption class="label">A6500</figcaption></figure>
+    </div>
     <div class="stills">
       <figure><img src="images/pied-de-biche-1.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr rappe face à whyactingfool qui le filme au caméscope, devant un mur de graffitis"><figcaption class="label">A6500</figcaption></figure>
       <figure><img src="images/pied-de-biche-2.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr vu par le caméscope, image granuleuse, immeubles et ciel derrière lui"><figcaption class="label">Caméscope</figcaption></figure>
@@ -195,7 +202,8 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     </article>
     <article>
     <a class="card" data-yt="gGz_gMx-mIo" data-name="past, whyactingfool" href="https://www.youtube.com/watch?v=gGz_gMx-mIo" target="_blank" rel="noopener"><img src="images/past.jpg" srcset="images/past-800.jpg 800w, images/past.jpg 1600w" sizes="(max-width: 952px) calc(100vw - 38px), 914px" loading="lazy" decoding="async" width="1600" height="900" alt="Homme debout la nuit devant des gradins couverts de graffitis, entouré de silhouettes floues"><span class="go"><span class="play" aria-hidden="true"></span><span class="label">Voir le clip</span></span></a>
-    <div class="stills two">
+    <div class="stills mosaic">
+      <img src="images/past-3.jpg" loading="lazy" decoding="async" width="1280" height="720" alt="Homme de profil contre un mur de parpaings la nuit, bras levés, son ombre projetée sur une porte">
       <img src="images/past-1.jpg" loading="lazy" decoding="async" width="1000" height="563" alt="Ombre d'un homme de profil, bras levés, projetée sur un mur de parpaings">
       <img src="images/past-2.jpg" loading="lazy" decoding="async" width="1000" height="563" alt="Homme de dos en veste en jean, dans la pénombre">
     </div>
