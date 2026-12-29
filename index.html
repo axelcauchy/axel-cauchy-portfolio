@@ -67,6 +67,21 @@ h1 { position: relative; font-size: clamp(130px, 21vw, 250px); line-height: .9; 
 
 section { padding-block: 80px; border-top: 3px double var(--line); }
 
+/* seuil : grande image entre l'accueil et les projets */
+.seuil { margin: 0; text-align: center; }
+.seuil img { display: block; width: 100%; height: auto; max-height: 100vh; object-fit: cover; object-position: 50% 60%; border-block: 3px double var(--line-strong); }
+.seuil figcaption { margin-top: 12px; }
+.seuil + main > section:first-child { border-top: 0; }
+
+/* plein écran */
+.zoom { cursor: zoom-in; }
+.loupe { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #060607; color: var(--fg); }
+.loupe[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.loupe img { place-self: center; max-width: 100%; max-height: 100%; min-height: 0; cursor: zoom-out; }
+.loupe div { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px 16px max(12px, env(safe-area-inset-bottom, 0px)); }
+.loupe button { min-width: 48px; min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--line-strong); color: var(--fg); font: 500 13px/1 var(--caps); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.loupe button:hover { background: var(--rubric); border-color: var(--rubric); }
+
 /* projet */
 .film h2 { margin-bottom: 36px; }
 .card, .embed, .stills { width: min(100%, 920px); margin-inline: auto; }
@@ -79,6 +94,7 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .go .label { color: var(--fg); font-size: 15px; text-shadow: 0 0 10px #0b0b0c, 0 0 4px #0b0b0c; }
 .go .play { background: rgba(11, 11, 12, .6); }
 .stills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+p + .stills { margin-top: 32px; }
 .stills.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mosaic > :first-child { grid-area: span 2 / span 2; height: 100%; object-fit: cover; }
 .stills img { outline: 1px solid var(--line); outline-offset: -1px; }
@@ -108,15 +124,21 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .wide { margin: 36px 0 0; }
 .wide img { display: block; width: 100%; height: auto; border: 3px double var(--line-strong); }
 .wide figcaption { margin-top: 10px; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
-.vizs { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
-.vizs li { width: calc((100% - 40px) / 3); }
-.viz { display: block; text-decoration: none; }
-.viz video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border: 3px double var(--line-strong); }
-.viz:hover video { border-color: var(--rubric); }
-.viz h3 { margin-top: 14px; font-size: 32px; line-height: 1.1; }
+.pair { display: flex; gap: 0 20px; }
+.pair .wide { flex: 16 1 0; min-width: 0; }
+.pair .wide + .wide { flex-grow: 12; }
+.vizs { list-style: none; margin: 56px 0 0; padding: 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 32px; }
+.viz { height: 100%; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.panneau { position: relative; display: block; width: 100%; aspect-ratio: 5 / 8; }
+.panneau video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; clip-path: url(#ogive); }
+.panneau svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--fg); }
+.panneau path { vector-effect: non-scaling-stroke; stroke-width: 1.5; opacity: .8; }
+.panneau path + path { stroke-width: 1; opacity: .4; }
+.viz:hover .panneau path + path { stroke: var(--rubric); opacity: 1; }
+.viz h3 { margin-top: 26px; font-size: 26px; line-height: 1.1; text-wrap: balance; }
+@media (min-width: 1100px) { .viz h3 { white-space: nowrap; } }
 .viz .by { display: block; margin-top: 8px; }
-.viz .more { display: inline-block; margin-top: 10px; border-bottom: 1px solid var(--line-strong); }
+.viz .more { margin-top: auto; translate: 0 10px; font-size: 12px; border-bottom: 1px solid var(--line-strong); }
 .viz:hover .more { color: var(--fg); border-color: var(--rubric); }
 
 /* postes */
@@ -142,6 +164,11 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .contact .btn { margin-top: 26px; }
 footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
 
+@media (max-width: 960px) {
+  .vizs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .vizs li { grid-column: span 2; }
+  .vizs li:nth-child(4) { grid-column: 2 / span 2; }
+}
 @media (max-width: 640px) {
   .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding-top: 16px; }
   .nav div { display: contents; }
@@ -164,8 +191,12 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   .mosaic > :first-child { grid-area: span 1 / span 2; height: auto; }
   .film article + article { margin-top: 76px; }
   .stills .label { font-size: 11px; letter-spacing: .04em; }
-  .pair { grid-template-columns: minmax(0, 1fr); }
-  .vizs li { width: 100%; }
+  .pair { display: block; }
+  .seuil img { aspect-ratio: 4 / 3; }
+  .vizs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 28px; }
+  .vizs li { grid-column: span 2; }
+  .vizs li:nth-child(4) { grid-column: span 2; }
+  .vizs li:last-child { grid-column: 2 / span 2; }
   .kit .axis { gap: 0 16px; }
   .posts .axis { grid-template-columns: minmax(0, 1fr); }
   .posts .axis > * { text-align: center; }
@@ -176,12 +207,14 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
 </head>
 <body>
 
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><clipPath id="ogive" clipPathUnits="objectBoundingBox"><path d="M0 1V.4419A.75 .46875 0 0 1 .5 0A.75 .46875 0 0 1 1 .4419V1Z"/></clipPath></svg>
+
 <header class="top" id="top">
   <div class="wrap">
     <nav class="nav" aria-label="Navigation">
-      <div><a class="label" href="#projets">Projets</a><a class="label" href="#postes">Postes</a></div>
+      <div><a class="label" href="#projets">Projets</a><a class="label" href="#visualizers">Visualizers</a></div>
       <a href="#top" aria-label="Axel, retour en haut"><svg class="blason" viewBox="0 0 100 121" aria-hidden="true"><path d="M4 4H96V60C96 88 74 106 50 117C26 106 4 88 4 60Z" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><path d="M10 10H90V26H10Z" fill="var(--rubric)"/><path d="M10 10H90V60C90 84 71 100 50 110C29 100 10 84 10 60Z" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M10 26H90" stroke="var(--fg)" stroke-width="1.2"/><path d="M28 13.5L32.5 18L28 22.5L23.5 18Z" fill="var(--fg)"/><path d="M50 13.5L54.5 18L50 22.5L45.5 18Z" fill="var(--fg)"/><path d="M72 13.5L76.5 18L72 22.5L67.5 18Z" fill="var(--fg)"/><path fill="var(--fg)" transform="translate(19.68 89.40) scale(0.07552 -0.07552)" d="M44 -10Q61 36 94 76Q127 115 174 141L278 315Q227 340 193 390Q159 439 159 508Q159 584 198 640Q236 696 298 727Q361 758 432 758Q526 758 606 706L672 762L694 744L677 725Q664 707 658 685Q653 663 653 634V252Q653 202 660 167Q666 132 696 109L730 137L759 104L626 -3Q558 42 506 103L394 7Q326 65 237 65Q188 65 142 45Q96 25 63 -10ZM214 480Q214 431 234 394Q255 356 287 331L475 646Q439 660 401 660Q348 660 306 636Q263 613 238 572Q214 532 214 480ZM340 364H524V620Q513 628 501 634ZM280 261 286 272 219 160Q261 174 307 174Q393 174 464 127L524 178V261Z"/></svg></a>
-      <div><a class="label" href="#apropos">À propos</a><a class="label" href="#contact">Contact</a></div>
+      <div><a class="label" href="#photogrammes">Images</a><a class="label" href="#contact">Contact</a></div>
     </nav>
     <div class="gate"><svg class="portal" viewBox="0 0 1200 725" role="img" aria-label="Axel, caméra en main, adossé à un mur de briques">
 <defs><clipPath id="arc"><path d="M425 725V447.5A262.5 262.5 0 0 1 600 200.0A262.5 262.5 0 0 1 775 447.5V725Z"/></clipPath>
@@ -197,23 +230,25 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   </div>
 </header>
 
+<figure class="seuil"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 640px) 134vw, 100vw" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
+
 <main class="wrap">
   <section class="film" id="projets">
     <h2>Projets</h2>
     <article>
     <a class="card" data-yt="9c0VNxxMUEM" data-name="Pied d'biche, Altaïr" href="https://www.youtube.com/watch?v=9c0VNxxMUEM" target="_blank" rel="noopener"><img src="images/pied-de-biche.jpg" srcset="images/pied-de-biche-800.jpg 800w, images/pied-de-biche.jpg 1600w" sizes="(max-width: 952px) calc(100vw - 38px), 914px" loading="lazy" decoding="async" width="1600" height="1200" alt="Altaïr de profil sous un ciel bleu, filmé au caméscope par whyactingfool, de dos au premier plan"><span class="go"><span class="play" aria-hidden="true"></span><span class="label">Voir le clip</span></span></a>
-    <div class="stills two">
-      <figure><img src="images/pied-de-biche-4.jpg" loading="lazy" decoding="async" width="1000" height="750" alt="Altaïr en capuche, assis dans les transports, filmé au caméscope par whyactingfool au premier plan"><figcaption class="label">A6500</figcaption></figure>
-      <figure><img src="images/pied-de-biche-5.jpg" loading="lazy" decoding="async" width="1000" height="750" alt="Gros plan sur l'écran du caméscope, où l'on voit Altaïr de profil sous sa capuche"><figcaption class="label">A6500</figcaption></figure>
-    </div>
-    <div class="stills">
-      <figure><img src="images/pied-de-biche-1.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr rappe face à whyactingfool qui le filme au caméscope, devant un mur de graffitis"><figcaption class="label">A6500</figcaption></figure>
-      <figure><img src="images/pied-de-biche-2.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr vu par le caméscope, image granuleuse, immeubles et ciel derrière lui"><figcaption class="label">Caméscope</figcaption></figure>
-      <figure><img src="images/pied-de-biche-3.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr en plan taille, yeux fermés, immeubles flous derrière lui"><figcaption class="label">A6500</figcaption></figure>
-    </div>
     <h3>Pied d'biche</h3>
     <p class="credit label">Altaïr · Réalisation, cadre, montage et étalonnage · 2026</p>
     <p class="pitch">J'ai suivi Altaïr dans la rue pendant que whyactingfool le filmait au caméscope. Un clip dans le clip.</p>
+    <div class="stills two">
+      <figure><img src="images/pied-de-biche-4.jpg" loading="lazy" decoding="async" width="1000" height="750" alt="Altaïr en capuche, assis dans les transports, filmé au caméscope par whyactingfool au premier plan"></figure>
+      <figure><img src="images/pied-de-biche-5.jpg" loading="lazy" decoding="async" width="1000" height="750" alt="Gros plan sur l'écran du caméscope, où l'on voit Altaïr de profil sous sa capuche"></figure>
+    </div>
+    <div class="stills">
+      <figure><img src="images/pied-de-biche-1.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr rappe face à whyactingfool qui le filme au caméscope, devant un mur de graffitis"></figure>
+      <figure><img src="images/pied-de-biche-2.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr vu par le caméscope, image granuleuse, immeubles et ciel derrière lui"><figcaption class="label">Caméscope</figcaption></figure>
+      <figure><img src="images/pied-de-biche-3.jpg" loading="lazy" decoding="async" width="760" height="570" alt="Altaïr en plan taille, yeux fermés, immeubles flous derrière lui"></figure>
+    </div>
     <details class="kit"><summary class="label">Matériel et détails</summary>
       <dl>
         <div class="axis"><dt class="label">Caméra</dt><dd>Sony A6500</dd></div>
@@ -227,13 +262,13 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     </article>
     <article>
     <a class="card" data-yt="gGz_gMx-mIo" data-name="past, whyactingfool" href="https://www.youtube.com/watch?v=gGz_gMx-mIo" target="_blank" rel="noopener"><img src="images/past.jpg" srcset="images/past-800.jpg 800w, images/past.jpg 1600w" sizes="(max-width: 952px) calc(100vw - 38px), 914px" loading="lazy" decoding="async" width="1600" height="900" alt="Homme debout la nuit devant des gradins couverts de graffitis, entouré de silhouettes floues"><span class="go"><span class="play" aria-hidden="true"></span><span class="label">Voir le clip</span></span></a>
+    <h3>past</h3>
+    <p class="credit label">whyactingfool · Cadre et étalonnage · 2026</p>
     <div class="stills mosaic">
       <img src="images/past-3.jpg" loading="lazy" decoding="async" width="1280" height="720" alt="Homme de profil contre un mur de parpaings la nuit, bras levés, son ombre projetée sur une porte">
       <img src="images/past-1.jpg" loading="lazy" decoding="async" width="1000" height="563" alt="Ombre d'un homme de profil, bras levés, projetée sur un mur de parpaings">
       <img src="images/past-2.jpg" loading="lazy" decoding="async" width="1000" height="563" alt="Homme de dos en veste en jean, dans la pénombre">
     </div>
-    <h3>past</h3>
-    <p class="credit label">whyactingfool · Cadre et étalonnage · 2026</p>
     <details class="kit"><summary class="label">Matériel et détails</summary>
       <dl>
         <div class="axis"><dt class="label">Caméra</dt><dd>Sony A6500</dd></div>
@@ -252,29 +287,29 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     <p class="pitch">Réalisation, cadre, montage, étalonnage&nbsp;: tout est fait par moi, de A à Z.</p>
     <ul class="vizs">
       <li><a class="viz" href="https://www.instagram.com/reel/Ddy8lc4RhjK/" target="_blank" rel="noopener">
-        <video src="videos/quete-du-graal.mp4" poster="images/quete-du-graal.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="panneau"><video style="object-position: 47%" src="videos/quete-du-graal.mp4" poster="images/quete-du-graal.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
         <h3>Quête du graal</h3><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/reel/DfxbttyKEw9/" target="_blank" rel="noopener">
-        <video src="videos/condamne.mp4" poster="images/condamne.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="panneau"><video style="object-position: 68%" src="videos/condamne.mp4" poster="images/condamne.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
         <h3>Condamné</h3><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/p/Dd6_AEPMahS/" target="_blank" rel="noopener">
-        <video src="videos/lezard.mp4" poster="images/lezard.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="panneau"><video style="object-position: 54%" src="videos/lezard.mp4" poster="images/lezard.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
         <h3>Lézard</h3><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/reel/DemfYjfNLxd/" target="_blank" rel="noopener">
-        <video src="videos/larme-de-ghast.mp4" poster="images/larme-de-ghast.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="panneau"><video style="object-position: 40%" src="videos/larme-de-ghast.mp4" poster="images/larme-de-ghast.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
         <h3>Larme de Ghast</h3><span class="by label">feat. AÏXI</span><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/reel/DfkioJzMgbd/" target="_blank" rel="noopener">
-        <video src="videos/au-fond-dmon-cachot.mp4" poster="images/au-fond-dmon-cachot.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <span class="panneau"><video style="object-position: 68%" src="videos/au-fond-dmon-cachot.mp4" poster="images/au-fond-dmon-cachot.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
         <h3>Au fond d'mon cachot</h3><span class="by label">feat. Mobwakeup</span><span class="more label">Voir sur Instagram</span></a></li>
     </ul>
   </section>
 
   <section id="photogrammes">
     <h2>Photogrammes</h2>
-    <figure class="wide"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 1120px) calc(100vw - 38px), 1082px" loading="lazy" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
+    <figure class="wide"><img src="images/condamne-salon.jpg" srcset="images/condamne-salon-800.jpg 800w, images/condamne-salon.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 1082px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr assis sur un tapis, vu de haut, micro en main, entouré d'une guitare verte, d'une platine et d'une table de mixage"><figcaption class="label">Condamné, Altaïr</figcaption></figure>
     <div class="pair">
-      <figure class="wide"><img src="images/condamne-salon.jpg" srcset="images/condamne-salon-800.jpg 800w, images/condamne-salon.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 550px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr assis sur un tapis, vu de haut, micro en main, entouré d'une guitare verte, d'une platine et d'une table de mixage"><figcaption class="label">Condamné, Altaïr</figcaption></figure>
-      <figure class="wide"><img src="images/quete-du-graal-foret.jpg" srcset="images/quete-du-graal-foret-800.jpg 800w, images/quete-du-graal-foret.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 550px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr de profil au bord d'un étang, en forêt, dans une trouée de lumière"><figcaption class="label">Quête du graal, Altaïr</figcaption></figure>
+      <figure class="wide"><img src="images/quete-du-graal-foret.jpg" srcset="images/quete-du-graal-foret-800.jpg 800w, images/quete-du-graal-foret.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 620px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr de profil au bord d'un étang, en forêt, dans une trouée de lumière"><figcaption class="label">Quête du graal, Altaïr</figcaption></figure>
+      <figure class="wide"><img src="images/larme-de-ghast.jpg" loading="lazy" decoding="async" width="1200" height="900" alt="Cage d'escalier vue de haut, coupée en deux par la rampe : un homme adossé d'un côté, un autre en capuche de l'autre"><figcaption class="label">Larme de Ghast, Altaïr feat. AÏXI</figcaption></figure>
     </div>
   </section>
 
@@ -358,6 +393,36 @@ document.querySelectorAll('.card').forEach(function (c) { c.addEventListener('cl
     }, { threshold: .6 });
     cards.forEach(function (c) { io.observe(c.querySelector('video')); });
   }
+})();
+</script>
+<dialog class="loupe" aria-label="Image en plein écran"><img alt=""><div><button type="button" data-pas="-1" aria-label="Image précédente">&larr;</button><button type="button" data-fermer>Fermer</button><button type="button" data-pas="1" aria-label="Image suivante">&rarr;</button></div></dialog>
+<script>
+(function () {
+  var boite = document.querySelector('.loupe'), vue = boite.querySelector('img'), n = 0, x0 = null;
+  if (!boite.showModal) return;
+  var images = [].slice.call(document.querySelectorAll('.seuil img, .stills img, .wide img'));
+  function montrer(i) { n = (i + images.length) % images.length; vue.src = images[n].getAttribute('src'); vue.alt = images[n].alt; }
+  images.forEach(function (im, i) {
+    im.classList.add('zoom'); im.tabIndex = 0;
+    im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'Agrandir : ' + im.alt);
+    function ouvrir() { montrer(i); boite.showModal(); }
+    im.addEventListener('click', ouvrir);
+    im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } });
+  });
+  boite.addEventListener('click', function (e) {
+    var pas = e.target.getAttribute('data-pas');
+    if (pas) montrer(n + Number(pas)); else if (e.target.tagName !== 'DIV') boite.close();
+  });
+  boite.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') montrer(n + 1); else if (e.key === 'ArrowLeft') montrer(n - 1);
+  });
+  boite.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  boite.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) montrer(n + (d < 0 ? 1 : -1));
+  });
+  boite.addEventListener('close', function () { images[n].scrollIntoView({ block: 'center', behavior: 'instant' }); images[n].focus({ preventScroll: true }); });
 })();
 </script>
 </body>
