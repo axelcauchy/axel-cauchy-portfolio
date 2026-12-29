@@ -127,16 +127,16 @@ p + .stills { margin-top: 32px; }
 .pair { display: flex; gap: 0 20px; }
 .pair .wide { flex: 16 1 0; min-width: 0; }
 .pair .wide + .wide { flex-grow: 12; }
-.vizs { list-style: none; margin: 56px 0 0; padding: 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 48px 32px; }
+.vizs { list-style: none; margin: 60px 0 0; padding: 0 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 60px 56px; }
+.vizs li { width: calc((100% - 56px) / 2); }
 .viz { height: 100%; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-.panneau { position: relative; display: block; width: 100%; aspect-ratio: 5 / 8; }
-.panneau video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; clip-path: url(#ogive); }
+.panneau { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; }
+.panneau video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; clip-path: url(#ogive); }
 .panneau svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--fg); }
 .panneau path { vector-effect: non-scaling-stroke; stroke-width: 1.5; opacity: .8; }
 .panneau path + path { stroke-width: 1; opacity: .4; }
 .viz:hover .panneau path + path { stroke: var(--rubric); opacity: 1; }
-.viz h3 { margin-top: 26px; font-size: 26px; line-height: 1.1; text-wrap: balance; }
-@media (min-width: 1100px) { .viz h3 { white-space: nowrap; } }
+.viz h3 { margin-top: 34px; font-size: 36px; line-height: 1.1; }
 .viz .by { display: block; margin-top: 8px; }
 .viz .more { margin-top: auto; translate: 0 10px; font-size: 12px; border-bottom: 1px solid var(--line-strong); }
 .viz:hover .more { color: var(--fg); border-color: var(--rubric); }
@@ -164,11 +164,6 @@ p + .stills { margin-top: 32px; }
 .contact .btn { margin-top: 26px; }
 footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
 
-@media (max-width: 960px) {
-  .vizs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .vizs li { grid-column: span 2; }
-  .vizs li:nth-child(4) { grid-column: 2 / span 2; }
-}
 @media (max-width: 640px) {
   .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding-top: 16px; }
   .nav div { display: contents; }
@@ -193,10 +188,9 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   .stills .label { font-size: 11px; letter-spacing: .04em; }
   .pair { display: block; }
   .seuil img { aspect-ratio: 4 / 3; }
-  .vizs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 28px; }
-  .vizs li { grid-column: span 2; }
-  .vizs li:nth-child(4) { grid-column: span 2; }
-  .vizs li:last-child { grid-column: 2 / span 2; }
+  .vizs { padding: 0 12px; gap: 52px 0; }
+  .vizs li { width: 100%; }
+  .viz h3 { margin-top: 28px; font-size: 32px; }
   .kit .axis { gap: 0 16px; }
   .posts .axis { grid-template-columns: minmax(0, 1fr); }
   .posts .axis > * { text-align: center; }
@@ -207,7 +201,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
 </head>
 <body>
 
-<svg width="0" height="0" style="position: absolute" aria-hidden="true"><clipPath id="ogive" clipPathUnits="objectBoundingBox"><path d="M0 1V.4419A.75 .46875 0 0 1 .5 0A.75 .46875 0 0 1 1 .4419V1Z"/></clipPath></svg>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><clipPath id="ogive" clipPathUnits="objectBoundingBox"><path d="M0 1V0.46667C0 0.2 0.1875 0.11111 0.5 0C0.8125 0.11111 1 0.2 1 0.46667V1Z"/></clipPath></svg>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -287,19 +281,19 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     <p class="pitch">Réalisation, cadre, montage, étalonnage&nbsp;: tout est fait par moi, de A à Z.</p>
     <ul class="vizs">
       <li><a class="viz" href="https://www.instagram.com/reel/Ddy8lc4RhjK/" target="_blank" rel="noopener">
-        <span class="panneau"><video style="object-position: 47%" src="videos/quete-du-graal.mp4" poster="images/quete-du-graal.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
+        <span class="panneau"><video src="videos/quete-du-graal.mp4" poster="images/quete-du-graal.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M0 90V42C0 18 30 10 80 0C130 10 160 18 160 42V90Z"/><path d="M-2.6 92.6V42C-2.6 16 28.5 7.6 80 -2.8C131.5 7.6 162.6 16 162.6 42V92.6Z"/><path d="M-5.2 95.2V42C-5.2 14 27 5 80 -5.7C133 5 165.2 14 165.2 42V95.2Z"/></svg></span>
         <h3>Quête du graal</h3><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/reel/DfxbttyKEw9/" target="_blank" rel="noopener">
-        <span class="panneau"><video style="object-position: 68%" src="videos/condamne.mp4" poster="images/condamne.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
+        <span class="panneau"><video src="videos/condamne.mp4" poster="images/condamne.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M0 90V42C0 18 30 10 80 0C130 10 160 18 160 42V90Z"/><path d="M-2.6 92.6V42C-2.6 16 28.5 7.6 80 -2.8C131.5 7.6 162.6 16 162.6 42V92.6Z"/><path d="M-5.2 95.2V42C-5.2 14 27 5 80 -5.7C133 5 165.2 14 165.2 42V95.2Z"/></svg></span>
         <h3>Condamné</h3><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/p/Dd6_AEPMahS/" target="_blank" rel="noopener">
-        <span class="panneau"><video style="object-position: 54%" src="videos/lezard.mp4" poster="images/lezard.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
+        <span class="panneau"><video src="videos/lezard.mp4" poster="images/lezard.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M0 90V42C0 18 30 10 80 0C130 10 160 18 160 42V90Z"/><path d="M-2.6 92.6V42C-2.6 16 28.5 7.6 80 -2.8C131.5 7.6 162.6 16 162.6 42V92.6Z"/><path d="M-5.2 95.2V42C-5.2 14 27 5 80 -5.7C133 5 165.2 14 165.2 42V95.2Z"/></svg></span>
         <h3>Lézard</h3><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/reel/DemfYjfNLxd/" target="_blank" rel="noopener">
-        <span class="panneau"><video style="object-position: 40%" src="videos/larme-de-ghast.mp4" poster="images/larme-de-ghast.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
+        <span class="panneau"><video style="object-position: 50% 10%" src="videos/larme-de-ghast.mp4" poster="images/larme-de-ghast.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M0 90V42C0 18 30 10 80 0C130 10 160 18 160 42V90Z"/><path d="M-2.6 92.6V42C-2.6 16 28.5 7.6 80 -2.8C131.5 7.6 162.6 16 162.6 42V92.6Z"/><path d="M-5.2 95.2V42C-5.2 14 27 5 80 -5.7C133 5 165.2 14 165.2 42V95.2Z"/></svg></span>
         <h3>Larme de Ghast</h3><span class="by label">feat. AÏXI</span><span class="more label">Voir sur Instagram</span></a></li>
       <li><a class="viz" href="https://www.instagram.com/reel/DfkioJzMgbd/" target="_blank" rel="noopener">
-        <span class="panneau"><video style="object-position: 68%" src="videos/au-fond-dmon-cachot.mp4" poster="images/au-fond-dmon-cachot.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 100 160" aria-hidden="true"><path d="M0 160V70.7A75 75 0 0 1 50 0A75 75 0 0 1 100 70.7V160Z"/><path d="M-4.5 164.5V70.7A79.5 79.5 0 0 1 50 -4.77A79.5 79.5 0 0 1 104.5 70.7V164.5Z"/></svg></span>
+        <span class="panneau"><video src="videos/au-fond-dmon-cachot.mp4" poster="images/au-fond-dmon-cachot.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><svg viewBox="0 0 160 90" aria-hidden="true"><path d="M0 90V42C0 18 30 10 80 0C130 10 160 18 160 42V90Z"/><path d="M-2.6 92.6V42C-2.6 16 28.5 7.6 80 -2.8C131.5 7.6 162.6 16 162.6 42V92.6Z"/><path d="M-5.2 95.2V42C-5.2 14 27 5 80 -5.7C133 5 165.2 14 165.2 42V95.2Z"/></svg></span>
         <h3>Au fond d'mon cachot</h3><span class="by label">feat. Mobwakeup</span><span class="more label">Voir sur Instagram</span></a></li>
     </ul>
   </section>
