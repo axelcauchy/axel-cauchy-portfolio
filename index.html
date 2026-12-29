@@ -21,6 +21,17 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-10%200%20120%20121%22%3E%3Cpath%20d%3D%22M4%204H96V60C96%2088%2074%20106%2050%20117C26%20106%204%2088%204%2060Z%22%20fill%3D%22%230b0b0c%22%20stroke%3D%22%23e9e5da%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M10%2010H90V26H10Z%22%20fill%3D%22%23c23b2e%22/%3E%3Cpath%20d%3D%22M10%2010H90V60C90%2084%2071%20100%2050%20110C29%20100%2010%2084%2010%2060Z%22%20fill%3D%22none%22%20stroke%3D%22%23e9e5da%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M10%2026H90%22%20stroke%3D%22%23e9e5da%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M28%2013.5L32.5%2018L28%2022.5L23.5%2018Z%22%20fill%3D%22%23e9e5da%22/%3E%3Cpath%20d%3D%22M50%2013.5L54.5%2018L50%2022.5L45.5%2018Z%22%20fill%3D%22%23e9e5da%22/%3E%3Cpath%20d%3D%22M72%2013.5L76.5%2018L72%2022.5L67.5%2018Z%22%20fill%3D%22%23e9e5da%22/%3E%3Cpath%20fill%3D%22%23e9e5da%22%20transform%3D%22translate%2819.68%2089.40%29%20scale%280.07552%20-0.07552%29%22%20d%3D%22M44%20-10Q61%2036%2094%2076Q127%20115%20174%20141L278%20315Q227%20340%20193%20390Q159%20439%20159%20508Q159%20584%20198%20640Q236%20696%20298%20727Q361%20758%20432%20758Q526%20758%20606%20706L672%20762L694%20744L677%20725Q664%20707%20658%20685Q653%20663%20653%20634V252Q653%20202%20660%20167Q666%20132%20696%20109L730%20137L759%20104L626%20-3Q558%2042%20506%20103L394%207Q326%2065%20237%2065Q188%2065%20142%2045Q96%2025%2063%20-10ZM214%20480Q214%20431%20234%20394Q255%20356%20287%20331L475%20646Q439%20660%20401%20660Q348%20660%20306%20636Q263%20613%20238%20572Q214%20532%20214%20480ZM340%20364H524V620Q513%20628%20501%20634ZM280%20261%20286%20272%20219%20160Q261%20174%20307%20174Q393%20174%20464%20127L524%20178V261Z%22/%3E%3C/svg%3E">
 <title>Axel, chef op et réalisateur</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Cinzel:wght@500;600&family=Manufacturing+Consent&display=swap">
+<script>
+/* Onglets : l'adresse (#projets, #contact...) choisit la partie affichée. Sans JavaScript, tout reste sur une seule page. */
+var ONGLETS = { projets: 'Projets', visualizers: 'Visualizers', photogrammes: 'Images', apropos: 'À propos', contact: 'Contact' };
+function choisirOnglet() {
+  var id = location.hash.slice(1);
+  if (id === 'postes') id = 'apropos';
+  document.documentElement.dataset.vue = ONGLETS.hasOwnProperty(id) ? id : 'accueil';
+  return document.documentElement.dataset.vue;
+}
+choisirOnglet();
+</script>
 <style>
 /* Mise en page : tout s'aligne sur un axe central, comme un portail. Le portrait est dans l'arc brisé, le nom au seuil, puis le clip en pleine largeur. */
 :root {
@@ -48,13 +59,14 @@ h2 { font-size: clamp(44px, 7vw, 72px); line-height: 1.1; }
 
 /* ouverture */
 .top { overflow: hidden; }
-.nav { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; padding-block: 20px 0; }
+.barre { position: sticky; top: 0; z-index: 4; background: rgba(11, 11, 12, .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 28px; padding-block: 12px; }
 .nav div { display: flex; gap: 28px; }
 .nav div:first-child { justify-content: flex-end; }
 .nav div a { text-decoration: none; padding-block: 8px; border-bottom: 1px solid transparent; }
-.nav div a:hover { color: var(--fg); border-color: var(--rubric); }
+.nav div a:hover, .nav a[aria-current] { color: var(--fg); border-color: var(--rubric); }
 .nav > a { display: block; }
-.blason { display: block; width: 58px; height: auto; }
+.blason { display: block; width: 50px; height: auto; }
 .gate { position: relative; height: 548px; }
 .portal { position: absolute; bottom: 0; left: 50%; width: 1200px; max-width: none; height: auto; transform: translateX(-50%); overflow: visible; pointer-events: none; }
 h1 { position: relative; font-size: clamp(130px, 21vw, 250px); line-height: .9; margin-top: -.62em; text-shadow: 0 4px 30px rgba(11, 11, 12, .75); }
@@ -63,7 +75,19 @@ h1 { position: relative; font-size: clamp(130px, 21vw, 250px); line-height: .9; 
 .roles li + li::before { content: ""; width: 7px; height: 7px; margin-inline: 20px; border: 1px solid var(--rubric); transform: rotate(45deg); }
 .place { margin-top: 6px; }
 .top .btn { margin-top: 26px; }
-.top { padding-bottom: 88px; }
+.top { margin-top: -85px; padding: 85px 0 88px; }
+
+/* onglets : une seule partie visible à la fois */
+html[data-vue] [data-onglet] { display: none; scroll-margin-top: 100vh; }
+html[data-vue="accueil"] [data-onglet="accueil"],
+html[data-vue="projets"] [data-onglet="projets"],
+html[data-vue="visualizers"] [data-onglet="visualizers"],
+html[data-vue="photogrammes"] [data-onglet="photogrammes"],
+html[data-vue="apropos"] [data-onglet="apropos"],
+html[data-vue="contact"] [data-onglet="contact"] { display: block; }
+html[data-vue] main > section { border-top: 0; }
+html[data-vue] #apropos { padding-bottom: 0; }
+html[data-vue="contact"] .contact { min-height: 70vh; }
 
 section { padding-block: 80px; border-top: 3px double var(--line); }
 
@@ -71,7 +95,6 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .seuil { margin: 0; text-align: center; }
 .seuil img { display: block; width: 100%; height: auto; max-height: 100vh; object-fit: cover; object-position: 50% 60%; border-block: 3px double var(--line-strong); }
 .seuil figcaption { margin-top: 12px; }
-.seuil + main > section:first-child { border-top: 0; }
 
 /* plein écran */
 .zoom { cursor: zoom-in; }
@@ -165,17 +188,18 @@ p + .stills { margin-top: 32px; }
 footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; }
 
 @media (max-width: 640px) {
-  .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding-top: 16px; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 0; padding-block: 12px 4px; }
   .nav div { display: contents; }
-  .nav div a { white-space: nowrap; font-size: 12px; }
+  .nav div a { white-space: nowrap; font-size: clamp(9.5px, 2.9vw, 13px); letter-spacing: .03em; padding-block: 12px; }
   .nav > a { order: -1; flex: 0 0 100%; }
   .nav .blason { margin-inline: auto; }
+  .barre { top: -76px; }
   h1 { font-size: min(168px, 46vw); }
   .gate { height: 440px; }
   .portal { width: 984px; }
   .roles { flex-direction: column; align-items: center; }
   .roles li + li::before { display: none; }
-  .top { padding-bottom: 60px; }
+  .top { margin-top: -124px; padding: 124px 0 60px; }
   section { padding-block: 60px; }
   .play { width: 46px; height: 46px; }
   .play::after { margin-left: 4px; border-left-width: 13px; border-block-width: 8px; }
@@ -203,13 +227,18 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
 
 <svg width="0" height="0" style="position: absolute" aria-hidden="true"><clipPath id="ogive" clipPathUnits="objectBoundingBox"><path d="M0 1V0.46667C0 0.2 0.1875 0.11111 0.5 0C0.8125 0.11111 1 0.2 1 0.46667V1Z"/></clipPath></svg>
 
-<header class="top" id="top">
+<div class="barre">
   <div class="wrap">
     <nav class="nav" aria-label="Navigation">
-      <div><a class="label" href="#projets">Projets</a><a class="label" href="#visualizers">Visualizers</a></div>
-      <a href="#top" aria-label="Axel, retour en haut"><svg class="blason" viewBox="0 0 100 121" aria-hidden="true"><path d="M4 4H96V60C96 88 74 106 50 117C26 106 4 88 4 60Z" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><path d="M10 10H90V26H10Z" fill="var(--rubric)"/><path d="M10 10H90V60C90 84 71 100 50 110C29 100 10 84 10 60Z" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M10 26H90" stroke="var(--fg)" stroke-width="1.2"/><path d="M28 13.5L32.5 18L28 22.5L23.5 18Z" fill="var(--fg)"/><path d="M50 13.5L54.5 18L50 22.5L45.5 18Z" fill="var(--fg)"/><path d="M72 13.5L76.5 18L72 22.5L67.5 18Z" fill="var(--fg)"/><path fill="var(--fg)" transform="translate(19.68 89.40) scale(0.07552 -0.07552)" d="M44 -10Q61 36 94 76Q127 115 174 141L278 315Q227 340 193 390Q159 439 159 508Q159 584 198 640Q236 696 298 727Q361 758 432 758Q526 758 606 706L672 762L694 744L677 725Q664 707 658 685Q653 663 653 634V252Q653 202 660 167Q666 132 696 109L730 137L759 104L626 -3Q558 42 506 103L394 7Q326 65 237 65Q188 65 142 45Q96 25 63 -10ZM214 480Q214 431 234 394Q255 356 287 331L475 646Q439 660 401 660Q348 660 306 636Q263 613 238 572Q214 532 214 480ZM340 364H524V620Q513 628 501 634ZM280 261 286 272 219 160Q261 174 307 174Q393 174 464 127L524 178V261Z"/></svg></a>
-      <div><a class="label" href="#photogrammes">Images</a><a class="label" href="#contact">Contact</a></div>
+      <div><a class="label" href="#projets">Projets</a><a class="label" href="#visualizers">Visualizers</a><a class="label" href="#photogrammes">Images</a></div>
+      <a href="#top" aria-label="Axel, accueil"><svg class="blason" viewBox="0 0 100 121" aria-hidden="true"><path d="M4 4H96V60C96 88 74 106 50 117C26 106 4 88 4 60Z" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><path d="M10 10H90V26H10Z" fill="var(--rubric)"/><path d="M10 10H90V60C90 84 71 100 50 110C29 100 10 84 10 60Z" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M10 26H90" stroke="var(--fg)" stroke-width="1.2"/><path d="M28 13.5L32.5 18L28 22.5L23.5 18Z" fill="var(--fg)"/><path d="M50 13.5L54.5 18L50 22.5L45.5 18Z" fill="var(--fg)"/><path d="M72 13.5L76.5 18L72 22.5L67.5 18Z" fill="var(--fg)"/><path fill="var(--fg)" transform="translate(19.68 89.40) scale(0.07552 -0.07552)" d="M44 -10Q61 36 94 76Q127 115 174 141L278 315Q227 340 193 390Q159 439 159 508Q159 584 198 640Q236 696 298 727Q361 758 432 758Q526 758 606 706L672 762L694 744L677 725Q664 707 658 685Q653 663 653 634V252Q653 202 660 167Q666 132 696 109L730 137L759 104L626 -3Q558 42 506 103L394 7Q326 65 237 65Q188 65 142 45Q96 25 63 -10ZM214 480Q214 431 234 394Q255 356 287 331L475 646Q439 660 401 660Q348 660 306 636Q263 613 238 572Q214 532 214 480ZM340 364H524V620Q513 628 501 634ZM280 261 286 272 219 160Q261 174 307 174Q393 174 464 127L524 178V261Z"/></svg></a>
+      <div><a class="label" href="#apropos">À propos</a><a class="label" href="#contact">Contact</a></div>
     </nav>
+  </div>
+</div>
+
+<header class="top" id="top" data-onglet="accueil">
+  <div class="wrap">
     <div class="gate"><svg class="portal" viewBox="0 0 1200 725" role="img" aria-label="Axel, caméra en main, adossé à un mur de briques">
 <defs><clipPath id="arc"><path d="M425 725V447.5A262.5 262.5 0 0 1 600 200.0A262.5 262.5 0 0 1 775 447.5V725Z"/></clipPath>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#0b0b0c" stop-opacity="0"/><stop offset=".96" stop-color="#0b0b0c"/></linearGradient>
@@ -224,10 +253,10 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   </div>
 </header>
 
-<figure class="seuil"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 640px) 134vw, 100vw" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
+<figure class="seuil" data-onglet="accueil"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 640px) 134vw, 100vw" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
 
 <main class="wrap">
-  <section class="film" id="projets">
+  <section class="film" id="projets" data-onglet="projets">
     <h2>Projets</h2>
     <article>
     <a class="card" data-yt="9c0VNxxMUEM" data-name="Pied d'biche, Altaïr" href="https://www.youtube.com/watch?v=9c0VNxxMUEM" target="_blank" rel="noopener"><img src="images/pied-de-biche.jpg" srcset="images/pied-de-biche-800.jpg 800w, images/pied-de-biche.jpg 1600w" sizes="(max-width: 952px) calc(100vw - 38px), 914px" loading="lazy" decoding="async" width="1600" height="1200" alt="Altaïr de profil sous un ciel bleu, filmé au caméscope par whyactingfool, de dos au premier plan"><span class="go"><span class="play" aria-hidden="true"></span><span class="label">Voir le clip</span></span></a>
@@ -275,7 +304,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     </article>
   </section>
 
-  <section id="visualizers">
+  <section id="visualizers" data-onglet="visualizers">
     <h2>Visualizers</h2>
     <p class="label sub">L'univers d'Altaïr</p>
     <p class="pitch">Réalisation, cadre, montage, étalonnage&nbsp;: tout est fait par moi, de A à Z.</p>
@@ -298,7 +327,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     </ul>
   </section>
 
-  <section id="photogrammes">
+  <section id="photogrammes" data-onglet="photogrammes">
     <h2>Photogrammes</h2>
     <figure class="wide"><img src="images/condamne-salon.jpg" srcset="images/condamne-salon-800.jpg 800w, images/condamne-salon.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 1082px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr assis sur un tapis, vu de haut, micro en main, entouré d'une guitare verte, d'une platine et d'une table de mixage"><figcaption class="label">Condamné, Altaïr</figcaption></figure>
     <div class="pair">
@@ -307,7 +336,14 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     </div>
   </section>
 
-  <section id="postes">
+  <section class="about" id="apropos" data-onglet="apropos">
+    <h2>À propos</h2>
+    <p>Lillois, je réalise mes propres projets&nbsp;: des clips et des visualizers, à petite échelle. J'assiste aussi à la caméra sur de plus gros tournages, et je me développe vers le cinéma.</p>
+    <p>Je viens du rap, que je pratique toujours avec le collectif BARZ RECORDS.</p>
+    <p>En musique comme à l'image, je cherche la même chose : transmettre une émotion et provoquer une réaction.</p>
+  </section>
+
+  <section id="postes" data-onglet="apropos">
     <h2>Ce que je fais</h2>
     <dl class="posts">
       <div class="axis"><dt>Chef opérateur</dt><dd>Lumière, cadre et étalonnage.</dd></div>
@@ -324,14 +360,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
     </div>
   </section>
 
-  <section class="about" id="apropos">
-    <h2>À propos</h2>
-    <p>Lillois, je réalise mes propres projets&nbsp;: des clips et des visualizers, à petite échelle. J'assiste aussi à la caméra sur de plus gros tournages, et je me développe vers le cinéma.</p>
-    <p>Je viens du rap, que je pratique toujours avec le collectif BARZ RECORDS.</p>
-    <p>En musique comme à l'image, je cherche la même chose : transmettre une émotion et provoquer une réaction.</p>
-  </section>
-
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" data-onglet="contact">
     <svg class="blason" viewBox="0 0 100 121" aria-hidden="true"><path d="M4 4H96V60C96 88 74 106 50 117C26 106 4 88 4 60Z" fill="var(--bg)" stroke="var(--fg)" stroke-width="3"/><path d="M10 10H90V26H10Z" fill="var(--rubric)"/><path d="M10 10H90V60C90 84 71 100 50 110C29 100 10 84 10 60Z" fill="none" stroke="var(--fg)" stroke-width="1.2"/><path d="M10 26H90" stroke="var(--fg)" stroke-width="1.2"/><path d="M28 13.5L32.5 18L28 22.5L23.5 18Z" fill="var(--fg)"/><path d="M50 13.5L54.5 18L50 22.5L45.5 18Z" fill="var(--fg)"/><path d="M72 13.5L76.5 18L72 22.5L67.5 18Z" fill="var(--fg)"/><path fill="var(--fg)" transform="translate(19.68 89.40) scale(0.07552 -0.07552)" d="M44 -10Q61 36 94 76Q127 115 174 141L278 315Q227 340 193 390Q159 439 159 508Q159 584 198 640Q236 696 298 727Q361 758 432 758Q526 758 606 706L672 762L694 744L677 725Q664 707 658 685Q653 663 653 634V252Q653 202 660 167Q666 132 696 109L730 137L759 104L626 -3Q558 42 506 103L394 7Q326 65 237 65Q188 65 142 45Q96 25 63 -10ZM214 480Q214 431 234 394Q255 356 287 331L475 646Q439 660 401 660Q348 660 306 636Q263 613 238 572Q214 532 214 480ZM340 364H524V620Q513 628 501 634ZM280 261 286 272 219 160Q261 174 307 174Q393 174 464 127L524 178V261Z"/></svg>
     <h2>On tourne ?</h2>
     <a class="mail" id="mail" href="mailto:axelcauchy1@gmail.com">axelcauchy1@gmail.com</a>
@@ -357,6 +386,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
 })();
 </script>
 <script>
+var clipsOuverts = [];
 document.querySelectorAll('.card').forEach(function (c) { c.addEventListener('click', function (e) {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
@@ -365,8 +395,27 @@ document.querySelectorAll('.card').forEach(function (c) { c.addEventListener('cl
   f.src = 'https://www.youtube-nocookie.com/embed/' + this.dataset.yt + '?autoplay=1&rel=0';
   f.title = this.dataset.name; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true;
-  box.appendChild(f); this.replaceWith(box); f.focus();
+  box.appendChild(f); this.replaceWith(box); clipsOuverts.push([box, this]); f.focus();
 }); });
+</script>
+<script>
+(function () {
+  var titre = document.title;
+  function marquer() {
+    var vue = choisirOnglet();
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      var h = a.getAttribute('href').slice(1);
+      if (h === vue || (h === 'top' && vue === 'accueil')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = ONGLETS[vue] ? ONGLETS[vue] + ' · Axel' : titre;
+  }
+  marquer();
+  addEventListener('hashchange', function () {
+    clipsOuverts.splice(0).forEach(function (p) { p[0].replaceWith(p[1]); });
+    marquer();
+    scrollTo({ top: 0, behavior: 'instant' });
+  });
+})();
 </script>
 <script>
 (function () {
@@ -394,12 +443,12 @@ document.querySelectorAll('.card').forEach(function (c) { c.addEventListener('cl
 (function () {
   var boite = document.querySelector('.loupe'), vue = boite.querySelector('img'), n = 0, x0 = null;
   if (!boite.showModal) return;
-  var images = [].slice.call(document.querySelectorAll('.seuil img, .stills img, .wide img'));
+  var toutes = [].slice.call(document.querySelectorAll('.seuil img, .stills img, .wide img')), images = toutes;
   function montrer(i) { n = (i + images.length) % images.length; vue.src = images[n].getAttribute('src'); vue.alt = images[n].alt; }
-  images.forEach(function (im, i) {
+  toutes.forEach(function (im) {
     im.classList.add('zoom'); im.tabIndex = 0;
     im.setAttribute('role', 'button'); im.setAttribute('aria-label', 'Agrandir : ' + im.alt);
-    function ouvrir() { montrer(i); boite.showModal(); }
+    function ouvrir() { images = toutes.filter(function (t) { return t.offsetParent; }); montrer(images.indexOf(im)); boite.showModal(); }
     im.addEventListener('click', ouvrir);
     im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(); } });
   });
@@ -416,7 +465,7 @@ document.querySelectorAll('.card').forEach(function (c) { c.addEventListener('cl
     var d = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(d) > 50) montrer(n + (d < 0 ? 1 : -1));
   });
-  boite.addEventListener('close', function () { images[n].scrollIntoView({ block: 'center', behavior: 'instant' }); images[n].focus({ preventScroll: true }); });
+  boite.addEventListener('close', function () { if (!images[n].offsetParent) return; images[n].scrollIntoView({ block: 'center', behavior: 'instant' }); images[n].focus({ preventScroll: true }); });
 })();
 </script>
 </body>
