@@ -104,7 +104,10 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .axis > :last-child { text-align: left; }
 
 /* visualizers : extraits muets, lancés au survol, ou à l'écran sur mobile */
-.vizs { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
+.wide { margin: 36px 0 0; }
+.wide img { display: block; width: 100%; height: auto; border: 3px double var(--line-strong); }
+.wide figcaption { margin-top: 10px; }
+.vizs { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
 .vizs li { width: calc((100% - 40px) / 3); }
 .vizs:has(> :nth-child(4):last-child) li { width: calc((100% - 20px) / 2); }
 .viz { display: block; text-decoration: none; }
@@ -243,6 +246,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   <section id="visualizers">
     <h2>Visualizers</h2>
     <p class="pitch">Réalisation, cadre, montage, étalonnage&nbsp;: tout est fait par moi, de A à Z.</p>
+    <figure class="wide"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 1120px) calc(100vw - 38px), 1082px" loading="lazy" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
     <ul class="vizs">
       <li><a class="viz" href="https://www.instagram.com/reel/Ddy8lc4RhjK/" target="_blank" rel="noopener">
         <video src="videos/quete-du-graal.mp4" poster="images/quete-du-graal.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
