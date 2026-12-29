@@ -104,7 +104,9 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .axis > :last-child { text-align: left; }
 
 /* visualizers : extraits muets, lancés au survol, ou à l'écran sur mobile */
-.vizs { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 20px; }
+.vizs { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
+.vizs li { width: calc((100% - 40px) / 3); }
+.vizs:has(> :nth-child(4):last-child) li { width: calc((100% - 20px) / 2); }
 .viz { display: block; text-decoration: none; }
 .viz video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #000; border: 3px double var(--line-strong); }
 .viz:hover video { border-color: var(--rubric); }
@@ -157,7 +159,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   .mosaic > :first-child { grid-area: span 1 / span 2; height: auto; }
   .film article + article { margin-top: 76px; }
   .stills .label { font-size: 11px; letter-spacing: .04em; }
-  .vizs { grid-template-columns: minmax(0, 1fr); }
+  .vizs li, .vizs:has(> :nth-child(4):last-child) li { width: 100%; }
   .kit .axis { gap: 0 16px; }
   .posts .axis { grid-template-columns: minmax(0, 1fr); }
   .posts .axis > * { text-align: center; }
@@ -251,6 +253,9 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
       <li><a class="viz" href="https://www.instagram.com/reel/DfxbttyKEw9/" target="_blank" rel="noopener">
         <video src="videos/condamne.mp4" poster="images/condamne.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <h3>Condamné</h3><span class="by label">Altaïr</span><span class="more label">Voir sur Instagram</span></a></li>
+      <li><a class="viz" href="https://www.instagram.com/p/Dd6_AEPMahS/" target="_blank" rel="noopener">
+        <video src="videos/lezard.mp4" poster="images/lezard.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <h3>Lézard</h3><span class="by label">Altaïr</span><span class="more label">Voir sur Instagram</span></a></li>
     </ul>
   </section>
 
