@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" data-m="../">
+<head>
+<meta charset="utf-8">
+<title>Axel, le viseur</title>
+<meta name="claude:search" content="Portfolio de clips où l'on déplace un viseur de caméra sur un grand mur d'images dans le noir. L'image visée s'éclaire et sa légende apparaît ; on l'ouvre pour voir le film.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--fond:#08090b;--encre:#eef0ee;--doux:#a3a8a8;--vif:#d8322a;--titre:"Jacquard 24",Georgia,serif;--texte:"DM Mono",ui-monospace,monospace;--u:clamp(21px,2.5vw,50px)}
+html,body{height:100%}body{overflow:hidden;font-size:15px}
+.mur{position:fixed;inset:0;overflow:auto;scrollbar-width:none;cursor:grab;overscroll-behavior:none;scroll-snap-type:both proximity}
+.mur::-webkit-scrollbar{display:none}.mur.tire{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.plan{position:relative;width:calc(var(--u)*113.4 + 100vw);height:calc(var(--u)*47.2 + 100vh)}
+.k{position:absolute;width:calc(var(--u)*14);left:calc(50vw + var(--u)*(var(--x)*16.2 + 8.1 + var(--dx)));top:calc(50vh + var(--u)*(var(--y)*11.8 + 5.9 + var(--dy)));transform:translate(-50%,-50%);scroll-snap-align:center;opacity:.5;transition:opacity .35s,transform .35s}
+.k.on{opacity:1;z-index:1}.k.on:has(button),.k.port.on{transform:translate(-50%,-50%) scale(1.2)}.k button{display:block;width:100%}.k img,.k video{width:100%;height:auto}
+.k.port{width:calc(var(--u)*7.4)}
+.k.axel{width:calc(var(--u)*24);text-align:center}.k.axel h1{font-size:calc(var(--u)*11);line-height:.75}.k.axel p{margin:22px auto 0;max-width:88vw}.k.axel p+p{margin-top:4px}
+.k.txt{width:max(300px,calc(var(--u)*14))}.k.txt h2{font-size:52px;line-height:1;margin-bottom:12px}.k.txt p+p{margin-top:9px}.k.txt{font-size:14px}.k.txt dl{display:grid;gap:12px}.k.txt dt{font-size:30px;line-height:1}.k.txt dd{color:var(--doux)}.k.txt .petit{font-size:13px}
+.viseur{position:fixed;left:50%;top:50%;width:min(94vw,calc(var(--u)*19.4));height:calc(var(--u)*14.6);transform:translate(-50%,-50%);pointer-events:none;--e:2px solid var(--encre)}
+.viseur i{position:absolute;width:26px;height:26px}
+.viseur i:nth-child(1){left:0;top:0;border-left:var(--e);border-top:var(--e)}.viseur i:nth-child(2){right:0;top:0;border-right:var(--e);border-top:var(--e)}
+.viseur i:nth-child(3){left:0;bottom:0;border-left:var(--e);border-bottom:var(--e)}.viseur i:nth-child(4){right:0;bottom:0;border-right:var(--e);border-bottom:var(--e)}
+.haut{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px clamp(16px,3vw,40px);pointer-events:none;background:linear-gradient(#08090b,transparent)}
+.haut>*{pointer-events:auto}.haut button{min-height:44px}.haut .n{font:40px/1 var(--titre)}.haut div{display:flex;gap:22px}.haut button:hover{text-decoration:underline;text-underline-offset:4px}
+.bas{position:fixed;inset:auto 0 0;padding:50px clamp(16px,3vw,40px) 10px;background:linear-gradient(transparent,#08090b 45%);pointer-events:none}
+.leg{display:flex;align-items:end;justify-content:space-between;gap:20px;min-height:78px}
+.leg:empty{min-height:0!important}.leg h2{font-size:clamp(42px,4.6vw,76px);line-height:.9}.leg p{color:var(--doux);margin-top:5px}
+.leg .lien{pointer-events:auto;flex:none}
+.liste{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;margin-top:10px}.liste::-webkit-scrollbar{display:none}
+.liste button{flex:none;min-height:44px;padding:0 12px;font-size:14px;color:var(--doux);border-top:2px solid #3a3e40}.liste button:hover{color:var(--encre)}.liste .on{color:var(--encre);border-color:var(--vif)}
+@media(max-width:700px){.leg{min-height:112px}.leg h2{font-size:38px}.k.txt{font-size:13px}.leg p{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="mur" tabindex="0" aria-label="Mur d'images"><div class="plan"></div></main>
+<div class="viseur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<nav class="haut" aria-label="Navigation"><button class="n" data-va="axel">Axel</button><div><button data-va="a-propos">À propos</button><button data-va="contact">Contact</button></div></nav>
+<div class="bas"><div class="leg" aria-live="polite"></div><div class="liste"></div></div>
+<script src="commun.js"></script>
+<script>
+{
+  const mur = document.querySelector('.mur'), plan = document.querySelector('.plan'), leg = document.querySelector('.leg'), liste = document.querySelector('.liste');
+  const ou = { 'pied-de-biche': [0, 0], 'pied-de-biche-4': [1, 0], 'pied-de-biche-5': [0, 1], 'pied-de-biche-1': [1, 1], 'pied-de-biche-2': [0, 2], 'pied-de-biche-3': [1, 2],
+    past: [4, 0], 'past-3': [5, 0], 'past-1': [4, 1], 'past-2': [5, 1], 'quete-du-graal': [2, 0], 'quete-du-graal-foret': [3, 0], condamne: [2, 2], 'condamne-salon': [3, 2],
+    lezard: [4, 2], 'lezard-station': [5, 2], 'larme-de-ghast': [1, 3], 'au-fond-dmon-cachot': [2, 3], 'limen-tournage': [3, 3] };
+  const dec = (a, b) => `--dx:${((a * 7 + b * 5) % 5 - 2) * .55};--dy:${((a * 5 + b * 3) % 5 - 2) * .25}`;
+  const K = [];
+  const pose = (id, xy, html, cl = '', f = null) => { K.push({ id, f, xy }); return `<div class="k ${cl}" style="--x:${xy[0]};--y:${xy[1]};${cl === 'axel' ? '--dx:0;--dy:0' : dec(...xy)}">${html}</div>`; };
+  plan.innerHTML = pose('axel', [2.5, 1], '<h1>Axel</h1><p>Chef opérateur, assistant caméra et réalisateur.</p><p>Clips et films, à Lille.</p>', 'axel') +
+    F.map(f => f.img.map((i, j) => pose(j ? i[0] : f.id, ou[i[0]], `<button data-film="${f.id}" aria-label="Ouvrir ${f.t}">${!j && f.v ? media(f) : `<img src="${src(i[0])}" alt="${i[2]}" style="aspect-ratio:${i[1]}" draggable="false">`}</button>`, '', f)).join('')).join('') +
+    pose('portrait', [4, 3], `<img src="${src('portrait')}" alt="Axel, caméra en main" style="aspect-ratio:2/3" draggable="false">`, 'port') +
+    pose('a-propos', [6, 0], `<h2>À propos</h2>${APROPOS}`, 'txt') + pose('roles', [6, 1.5], `<h2>Ce que je fais</h2>${ROLES}`, 'txt') + pose('contact', [5, 3], `<h2>Contact</h2>${CONTACT}`, 'txt');
+  K.forEach((k, i) => { k.el = plan.children[i]; });
+  liste.innerHTML = F.map(f => `<button data-va="${f.id}">${f.t}</button>`).join('');
+  const autre = { axel: ['', 'Déplace le viseur dans toutes les directions'], portrait: ['Axel', 'Portrait : AllyVisions'], };
+  let vise = null, attente = 0;
+  function aller(k, doux = true) { mur.scrollTo({ left: k.el.offsetLeft - innerWidth / 2, top: k.el.offsetTop - innerHeight / 2, behavior: doux && !calme ? 'smooth' : 'auto' }); }
+  function proche() { const X = mur.scrollLeft + innerWidth / 2, Y = mur.scrollTop + innerHeight / 2;
+    return K.reduce((m, k) => { const d = Math.hypot(k.el.offsetLeft - X, (k.el.offsetTop - Y) * 1.25); return d < m[1] ? [k, d] : m; }, [null, 1e9])[0]; }
+  function viser() {
+    attente = 0; const k = proche(); if (k === vise) return;
+    if (vise) { vise.el.classList.remove('on'); jouer(vise.el.querySelector('video'), false); }
+    vise = k; k.el.classList.add('on'); jouer(k.el.querySelector('video'), true);
+    const f = k.f, t = autre[k.id];
+    leg.innerHTML = f ? `<div><h2>${f.t}</h2><p>${f.a}. ${f.type}. ${f.c}.</p></div><button class="lien" data-film="${f.id}">Ouvrir</button>` : t ? `<div><h2>${t[0]}</h2><p>${t[1]}</p></div>` : '';
+    [...liste.children].forEach(b => { const o = f && b.dataset.va === f.id; b.classList.toggle('on', !!o); if (o) liste.scrollTo({ left: b.offsetLeft - liste.offsetLeft - 60, behavior: 'smooth' }); });
+  }
+  mur.addEventListener('scroll', () => { if (!attente) attente = requestAnimationFrame(viser); }, { passive: true });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-va]'); if (b) aller(K.find(k => k.id === b.dataset.va)); });
+  addEventListener('keydown', e => { const s = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!s || fiche.open) return; e.preventDefault();
+    const c = K.filter(k => k !== vise).map(k => { const dx = k.xy[0] - vise.xy[0], dy = k.xy[1] - vise.xy[1], av = dx * s[0] + dy * s[1], co = Math.abs(dx * s[1]) + Math.abs(dy * s[0]); return [k, av > .4 && co < av + .6 ? av + co * 2 : 99]; }).sort((a, b) => a[1] - b[1])[0];
+    if (c[1] < 99) aller(c[0]); });
+  /* glisser à la souris */
+  let d0 = null, bouge = false;
+  mur.addEventListener('pointerdown', e => { bouge = false; if (e.pointerType === 'mouse' && e.button === 0) d0 = [e.clientX, e.clientY, mur.scrollLeft, mur.scrollTop]; });
+  addEventListener('pointermove', e => { if (!d0) return; const a = e.clientX - d0[0], b = e.clientY - d0[1]; if (Math.hypot(a, b) > 5 && !bouge) { bouge = true; mur.classList.add('tire'); } if (bouge) { mur.scrollLeft = d0[2] - a * 1.4; mur.scrollTop = d0[3] - b * 1.4; } });
+  addEventListener('pointerup', () => { if (d0 && bouge) { aller(proche()); setTimeout(() => mur.classList.remove('tire'), 600); } d0 = null; });
+  mur.addEventListener('click', e => { const c = e.target.closest('.k'); if (bouge) { e.stopPropagation(); e.preventDefault(); }
+    else if (c && !c.classList.contains('on')) { e.stopPropagation(); e.preventDefault(); aller(K.find(k => k.el === c)); } }, true);
+  addEventListener('resize', () => aller(vise, false));
+  aller(K[0], false); viser();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" data-m="../">
+<head>
+<meta charset="utf-8">
+<title>Axel, la pellicule</title>
+<meta name="claude:search" content="Portfolio de clips présenté comme une bande de pellicule 35 mm rétroéclairée. On la fait défiler, de côté sur ordinateur et vers le bas sur téléphone ; chaque cadre s'ouvre en grand.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Texturina:opsz,wght@12..72,400;12..72,500;12..72,800&family=Saira+Condensed:wght@500&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--fond:#170809;--encre:#f6ead9;--doux:#bfa79a;--vif:#d13a2a;--titre:"Texturina",Georgia,serif;--gras:800;--texte:"Texturina",Georgia,serif;--jour:#f6ead9;--h:min(60svh,56vw)}
+html,body{height:100%}
+body{background:#0a0405;overflow:hidden;display:flex;flex-direction:column}
+.haut{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px clamp(16px,3vw,40px);min-height:11svh}
+.haut a,.haut button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.haut a:hover{text-decoration:underline}
+.haut .n{font:800 30px/1 var(--titre)}.haut div{display:flex;gap:22px}
+.bande{flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;display:flex;align-items:center;cursor:grab}
+.bande::-webkit-scrollbar{display:none}.bande:active{cursor:grabbing}
+.film{--t:52px;display:flex;flex:none;gap:12px;position:relative;padding:calc(var(--t) + 26px) 5vw;background:var(--fond)}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='26'%3E%3Crect x='11' y='1' width='20' height='24' rx='4.5' fill='%23f6ead9'/%3E%3C/svg%3E") repeat-x}
+.film::before{top:14px}.film::after{bottom:14px}
+.c{flex:none;height:var(--h);position:relative}
+.c>button{display:block;height:100%}
+.c img,.c video{height:100%;width:auto;max-width:none;border-radius:3px}
+.c>button:hover img,.c>button:hover video{outline:3px solid var(--vif)}
+.c::before,.c::after{position:absolute;white-space:nowrap;font:500 15px/1 "Saira Condensed",sans-serif;color:#e8785f;left:0}
+.c::before{content:attr(data-h);top:-24px}.c::after{content:attr(data-b);bottom:-23px}
+.amorce{width:max-content;max-width:min(560px,80vw);padding:0 40px;display:flex;flex-direction:column;justify-content:flex-end;border-left:3px solid var(--vif);white-space:normal}
+.amorce h2{font-size:clamp(44px,5.4vw,88px);line-height:.95;margin-bottom:18px;max-width:7em}
+.amorce p{max-width:23em}.amorce p+p{margin-top:5px}.amorce .lien{margin-top:16px;align-self:flex-start}
+.debut{border:0;max-width:none;padding-left:0}.debut h1{font-size:clamp(150px,min(29vw,52svh),460px);line-height:1;margin-bottom:0;letter-spacing:-.04em}
+.texte{width:min(620px,86vw);padding:0 40px;border-left:3px solid var(--vif);display:flex;flex-direction:column;justify-content:center;font-size:17px;gap:12px}
+.texte h2{font-size:52px;line-height:1}.texte dl{display:grid;gap:12px}.texte dt{font-size:25px}.texte dd{color:var(--doux)}.texte .mail{font-size:26px}
+.bas{min-height:9svh;display:flex;align-items:center;gap:20px;padding:0 clamp(16px,3vw,40px) 10px}
+.jauge{flex:1;height:2px;background:#5b3030;position:relative}.jauge i{position:absolute;inset:-1px auto -1px 0;width:0;background:var(--vif)}
+.bas button{width:44px;height:44px;border:1px solid var(--doux);text-align:center}.bas button:hover{background:var(--vif)}
+@media(max-width:700px),(orientation:portrait){
+html,body{height:auto}body{display:block;overflow:visible;background:var(--fond)}
+.haut{position:sticky;top:0;z-index:4;background:#0a0405;padding-block:4px;min-height:0}.bas{display:none}
+.bande{display:block;overflow:visible;cursor:auto}
+.film{display:grid;gap:34px;padding:34px 46px}
+.film::before,.film::after{top:0;bottom:0;right:auto;left:10px;height:auto;width:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='34'%3E%3Crect x='1' y='9' width='18' height='16' rx='4' fill='%23f6ead9'/%3E%3C/svg%3E") repeat-y}
+.film::after{left:auto;right:10px}
+.c{height:auto}.c>button{width:100%;height:auto}.c img,.c video{width:100%;height:auto}
+.c::before{top:-20px;font-size:14px}.c::after{display:none}
+.amorce,.texte{width:auto;max-width:none;padding:18px 0 0;border-left:0;border-top:3px solid var(--vif);margin-top:26px}
+.amorce::before,.texte::before{display:none}.debut{border:0;margin:0}.debut h1{font-size:39vw;letter-spacing:-.05em}.amorce h2{font-size:clamp(46px,14vw,84px)}
+.texte .mail{font-size:clamp(17px,5.2vw,26px)}
+}
+</style>
+</head>
+<body>
+<nav class="haut" aria-label="Navigation"><a class="n" href="#debut">Axel</a><div><a href="#pied-de-biche">Films</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div></nav>
+<main class="bande" tabindex="0" aria-label="Bande de pellicule"><div class="film"></div></main>
+<div class="bas"><button type="button" data-s="-1" aria-label="Reculer">←</button><div class="jauge"><i></i></div><button type="button" data-s="1" aria-label="Avancer">→</button></div>
+<script src="commun.js"></script>
+<script>
+{
+  const bande = document.querySelector('.bande'), film = document.querySelector('.film'), jauge = document.querySelector('.jauge i');
+  let n = 0;
+  const cadre = (f, m, h) => { n++; return `<figure class="c" data-h="${h}" data-b="${n}     ▸ ${n}A"><button data-film="${f}" aria-label="Ouvrir : ${h}">${m}</button></figure>`; };
+  film.innerHTML = `<header class="c amorce debut" id="debut"><h1>Axel</h1><p>Chef opérateur, assistant caméra et réalisateur.<br>Clips et films, à Lille.</p></header>
+  <figure class="c" data-h="Portrait : AllyVisions" data-b="0     ▸ 0A"><img src="${src('portrait')}" alt="Axel, caméra en main, adossé à un mur de briques" style="aspect-ratio:2/3" draggable="false"></figure>` +
+    F.map(f => `<section class="c amorce" id="${f.id}"><h2>${f.t}</h2><p>${f.a}. ${f.type}.</p><p>${f.c}.</p>${f.p ? `<p class="petit">${f.p}</p>` : ''}${f.l ? `<a class="lien" href="${f.l}" target="_blank" rel="noopener">${f.w}</a>` : ''}</section>` +
+      f.img.map((i, j) => cadre(f.id, !j && f.v ? media(f) : `<img src="${src(i[0])}" alt="${i[2]}" style="aspect-ratio:${i[1]}" draggable="false">`, `${f.t}, ${f.a}`)).join('')).join('') +
+    `<section class="c texte" id="a-propos"><h2>À propos</h2>${APROPOS}</section><section class="c texte" id="roles"><h2>Ce que je fais</h2>${ROLES}</section><section class="c texte" id="contact"><h2>Contact</h2>${CONTACT}</section>`;
+  const large = () => getComputedStyle(bande).overflowX === 'auto';
+  const va = d => bande.scrollBy({ left: d, behavior: calme ? 'auto' : 'smooth' });
+  bande.addEventListener('wheel', e => { if (large() && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bande.scrollLeft += e.deltaY * (e.deltaMode ? 30 : 1.3); } }, { passive: false });
+  bande.addEventListener('scroll', () => { jauge.style.width = bande.scrollLeft / (bande.scrollWidth - bande.clientWidth) * 100 + '%'; }, { passive: true });
+  document.querySelectorAll('.bas button').forEach(b => b.addEventListener('click', () => va(b.dataset.s * innerWidth * .7)));
+  addEventListener('keydown', e => { if (fiche.open || !large()) return; const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (s) { e.preventDefault(); va(s * innerWidth * .5); } });
+  /* glisser à la souris */
+  let x0 = null, s0, bouge = false;
+  bande.addEventListener('pointerdown', e => { bouge = false; if (e.pointerType === 'mouse' && e.button === 0 && large()) { x0 = e.clientX; s0 = bande.scrollLeft; } });
+  addEventListener('pointermove', e => { if (x0 === null) return; if (Math.abs(e.clientX - x0) > 5) bouge = true; bande.scrollLeft = s0 - (e.clientX - x0); });
+  addEventListener('pointerup', () => { x0 = null; });
+  bande.addEventListener('click', e => { if (bouge) { e.stopPropagation(); e.preventDefault(); } }, true);
+  document.querySelectorAll('.haut a').forEach(l => l.addEventListener('click', e => { e.preventDefault(); const c = document.querySelector(l.getAttribute('href')), b = calme ? 'auto' : 'smooth';
+    if (large()) bande.scrollTo({ left: bande.scrollLeft + c.getBoundingClientRect().left - 60, behavior: b }); else scrollTo({ top: scrollY + c.getBoundingClientRect().top - 70, behavior: b }); }));
+  const vus = new IntersectionObserver(es => es.forEach(e => jouer(e.target, e.isIntersecting)), { threshold: .5 });
+  film.querySelectorAll('video').forEach(v => vus.observe(v));
+}
+</script>
+</body>
+</html>

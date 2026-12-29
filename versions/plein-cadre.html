@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr" data-m="../">
+<head>
+<meta charset="utf-8">
+<title>Axel, plein cadre</title>
+<meta name="claude:search" content="Portfolio d'images de clips en plein écran, un film par écran, sur fond sombre. On fait défiler ou on choisit un titre dans la frise du bas, puis on ouvre la fiche du film.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600&family=Grenze:wght@400;500&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--fond:#0c0c0e;--encre:#f1ede4;--doux:#a9a49a;--vif:#c23b2e;--titre:"Grenze Gotisch",Georgia,serif;--gras:600;--texte:"Grenze",Georgia,serif;--b:76px}
+html.pret{scroll-snap-type:y mandatory}
+.p{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:rgb(var(--g))}
+.cadre{position:absolute;inset:0 0 var(--b);display:flex;justify-content:flex-end;align-items:center}
+.cadre>*{width:auto;height:auto;max-width:100%;max-height:100%}
+.cadre>video,.cadre>img{height:min(100%,calc(100vw / var(--r)))}
+.p::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgb(var(--g)/.55) 50%,rgb(var(--g)) calc(100% - var(--b)));pointer-events:none}
+.p::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:110px;background:linear-gradient(rgb(var(--g)/.8),transparent);pointer-events:none}
+.mot{position:absolute;z-index:1;left:clamp(16px,4vw,64px);right:16px;bottom:calc(var(--b) + 26px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px}
+.mot h1,.mot h2{font-size:clamp(64px,9.5vw,170px);line-height:.78;letter-spacing:-.01em;text-wrap:balance;max-width:8.5em}
+.mot h1{font-size:clamp(150px,22vw,380px)}
+.mot .infos{padding-right:clamp(0px,3vw,48px);max-width:24em}
+.mot .infos button{margin-top:12px}
+.haut{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:8px clamp(16px,4vw,64px);text-shadow:0 0 12px #000,0 0 3px #000}
+.haut a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.haut a:hover{text-decoration:underline}
+.haut span{display:flex;gap:26px}
+.frise{position:fixed;z-index:3;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:0;height:var(--b);display:flex;gap:8px}
+.frise a{flex:1;padding-top:10px;text-decoration:none;font-size:16px;line-height:1.15;color:#cfcac0;position:relative}
+.frise a::before{content:"";display:block;height:2px;background:currentColor;opacity:.4;margin-bottom:9px}
+.frise a:hover,.frise a.on{color:#fff}.frise a.on::before{opacity:1;height:4px;margin-bottom:7px;background:var(--vif)}
+.fin{min-height:100svh;scroll-snap-align:start;padding:84px clamp(16px,4vw,64px) calc(var(--b) + 30px);background:#0c0c0e;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px 6vw;align-items:end;position:relative}
+.fin>img{width:100%;max-height:74svh;object-fit:contain;object-position:right bottom}
+.fin h2{font-size:clamp(56px,7vw,110px);line-height:.85;margin-bottom:18px}
+.fin p{max-width:36em}.fin p+p{margin-top:10px}
+.fin dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0;font-size:16px;line-height:1.35}.fin dt{font-size:27px;line-height:1}.fin dd{color:var(--doux);margin-top:4px}
+.fin .mail{font-size:clamp(22px,2.4vw,32px)}
+@media(max-width:700px){
+:root{--b:54px}html.pret{scroll-snap-type:y proximity}
+.cadre{align-items:flex-start;padding-top:22svh}.cadre>video,.cadre>img{width:100%;height:auto}
+.p::after{height:36%}.intro .cadre>img{width:auto;height:56svh;max-width:none;object-fit:cover}.intro .cadre{padding-top:0;justify-content:center}
+.mot{display:block}.mot h2{font-size:clamp(64px,20vw,110px)}.mot .infos{margin-top:18px}
+.frise a{font-size:0;padding-top:20px}.bout .frise{visibility:hidden}
+.fin{grid-template-columns:minmax(0,1fr)}.fin>img{max-height:46svh;order:-1;object-position:left}.fin dl{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav class="haut" aria-label="Navigation"><a href="#axel">Axel</a><span><a href="#a-propos">À propos et contact</a></span></nav>
+<main id="films"></main>
+<section class="fin" id="a-propos"><div><h2>À propos</h2><div id="ap"></div></div><img src="../images/portrait.jpg" alt="Axel, caméra en main, adossé à un mur de briques"></section>
+<nav class="frise" aria-label="Films"></nav>
+<script src="commun.js"></script>
+<script>
+{
+  const teinte = g => g.map(x => Math.round(x * .15 + 6)).join(' ');
+  films.innerHTML = `<section class="p intro" id="axel" style="--g:20 17 11;--r:1.7778"><div class="cadre"><img src="${src('lezard-station')}" alt="Altaïr sous l'auvent d'une station-service abandonnée"></div><div class="mot"><h1>Axel</h1><div class="infos"><p>Chef opérateur, assistant caméra et réalisateur.</p><p>Clips et films, à Lille.</p></div></div></section>` +
+    F.map(f => `<section class="p" id="${f.id}" style="--g:${teinte(f.g)};--r:${f.r}"><div class="cadre">${media(f)}</div><div class="mot"><h2>${f.t}</h2><div class="infos"><p>${f.a}. ${f.type}.</p><p>${f.c}.</p><button class="lien" data-film="${f.id}">Voir les images</button></div></div></section>`).join('');
+  ap.innerHTML = APROPOS + ROLES + CONTACT;
+  const frise = document.querySelector('.frise');
+  frise.innerHTML = F.map(f => `<a href="#${f.id}">${f.t}</a>`).join('');
+  const vus = new IntersectionObserver(es => es.forEach(e => {
+    jouer(e.target.querySelector('video'), e.isIntersecting);
+    const a = frise.querySelector(`[href="#${e.target.id}"]`);
+    if (a) a.classList.toggle('on', e.isIntersecting);
+  }), { threshold: .55 });
+  document.querySelectorAll('.p').forEach(p => vus.observe(p));
+  /* L'aimantation s'active une fois la page construite, sinon le navigateur s'ouvre sur la fin. */
+  const ancre = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (ancre) ancre.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
+  document.documentElement.classList.add('pret');
+  new IntersectionObserver(es => document.body.classList.toggle('bout', es[0].isIntersecting), { threshold: .3 }).observe(document.querySelector('.fin'));
+  addEventListener('keydown', e => {
+    const s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!s || fiche.open) return;
+    e.preventDefault();
+    const t = [...document.querySelectorAll('.p,.fin')], n = Math.round(scrollY / innerHeight);
+    t[Math.max(0, Math.min(t.length - 1, n + s))].scrollIntoView();
+  });
+}
+</script>
+</body>
+</html>

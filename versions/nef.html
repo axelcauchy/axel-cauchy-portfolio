@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" data-m="../">
+<head>
+<meta charset="utf-8">
+<title>Axel, la nef</title>
+<meta name="claude:search" content="Portfolio de clips que l'on traverse comme une cathédrale : en défilant, on avance sous des arcs gothiques et chaque film apparaît au fond de la nef, qui prend sa lumière.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manufacturing+Consent&family=EB+Garamond:wght@400;500&display=swap">
+<link rel="stylesheet" href="commun.css">
+<style>
+:root{--fond:#070708;--encre:#ece7da;--doux:#a8a294;--vif:#c23b2e;--titre:"Manufacturing Consent",Georgia,serif;--texte:"EB Garamond",Georgia,serif}
+html.pret{scroll-snap-type:y mandatory}
+body{font-size:19px}
+#scene{position:fixed;inset:0;overflow:hidden}
+#nef{position:absolute;inset:0;width:100%;height:100%}
+.vue{position:absolute;left:50%;top:0;transform-origin:50% 50%;will-change:transform,opacity;display:block}
+.vue img,.vue video{width:100%;height:100%;box-shadow:0 0 0 1px #000}
+.pas{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.mot{position:absolute;left:16px;right:16px;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;text-shadow:0 0 18px #000,0 0 4px #000}
+.mot h1,.mot h2{font-size:clamp(46px,6.4vw,92px);line-height:.95}
+.mot h1{font-size:clamp(130px,20vw,280px);line-height:.8;margin-bottom:16px}
+.haut{position:fixed;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px clamp(16px,3vw,40px);text-shadow:0 0 12px #000,0 0 3px #000}
+.haut a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.haut a:hover{text-decoration:underline}
+.haut .n{font:34px/1 var(--titre)}.haut div{display:flex;gap:22px}
+.cotes{position:fixed;z-index:20;right:clamp(8px,2vw,28px);top:50%;transform:translateY(-50%)}
+.cotes a{display:grid;place-items:center;width:28px;height:34px}
+.cotes a::before{content:"";width:9px;height:9px;border:1px solid var(--encre);transform:rotate(45deg);background:#070708}
+.cotes a.on::before{background:var(--vif);border-color:var(--vif);width:12px;height:12px}
+.fin{position:relative;z-index:25;min-height:100svh;scroll-snap-align:start;background:#070708;text-align:center;padding:90px 16px 60px;overflow:hidden}
+.fin>div{max-width:940px;margin:auto}
+.fin .arche{width:min(300px,64vw);margin:0 auto 26px;aspect-ratio:2/3;clip-path:url(#arc);object-fit:cover}
+.fin h2{font-size:clamp(56px,8vw,96px);line-height:1;margin-bottom:16px}
+.fin p{max-width:35em;margin:0 auto 14px}
+.fin dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:44px 0 60px}.fin dt{font-size:36px;line-height:1.05}.fin dd{color:var(--doux);margin-top:6px}
+.fin .mail{font-size:clamp(24px,4vw,40px)}
+.indice{color:var(--doux)}.mot button{pointer-events:auto;color:var(--encre);text-decoration:underline;text-underline-offset:4px;padding:8px 4px}
+@media(max-width:700px){.fin dl{grid-template-columns:minmax(0,1fr)}.cotes{top:auto;bottom:6px;left:0;right:0;transform:none;display:flex;justify-content:center}.cotes a{width:34px;height:40px}.haut div{gap:16px}.mot{bottom:8svh}}
+</style>
+</head>
+<body>
+<nav class="haut" aria-label="Navigation"><a class="n" href="#entree">Axel</a><div><a href="#pied-de-biche">Films</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="arc" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C0 .22 .2 .08 .5 0C.8 .08 1 .22 1 .42V1Z"/></clipPath></svg>
+<div id="scene"><canvas id="nef" aria-hidden="true"></canvas></div>
+<nav class="cotes" aria-label="Films"></nav>
+<main id="pas"></main>
+<section class="fin" id="a-propos"><div><img class="arche" src="../images/portrait.jpg" alt="Axel, caméra en main, adossé à un mur de briques"><h2>À propos</h2><div id="ap"></div><h2 id="contact">Contact</h2><div id="ct"></div></div></section>
+<script src="commun.js"></script>
+<script>
+{
+  const scene = document.getElementById('scene'), toile = document.getElementById('nef'), x = toile.getContext('2d');
+  const pas = document.getElementById('pas'), cotes = document.querySelector('.cotes');
+  ap.innerHTML = APROPOS + ROLES; ct.innerHTML = CONTACT;
+  const S = [{ id: 'entree', g: [150, 140, 122] }, ...F];
+  pas.innerHTML = S.map(s => `<div class="pas" id="${s.id}"></div>`).join('');
+  cotes.innerHTML = S.map(s => `<a href="#${s.id}" aria-label="${s.t || 'Entrée'}" title="${s.t || 'Entrée'}"></a>`).join('');
+  S.forEach((s, i) => {
+    if (i) {
+      s.el = document.createElement('button'); s.el.className = 'vue'; s.el.dataset.film = s.id;
+      s.el.setAttribute('aria-label', 'Voir les images de ' + s.t); s.el.innerHTML = media(s); s.el.style.zIndex = 12 - i;
+      s.el.addEventListener('focus', () => { if (Math.abs(p - i) > .5) scrollTo(0, i * H); });
+      scene.append(s.el);
+    }
+    s.mot = document.createElement('div'); s.mot.className = 'mot'; s.mot.style.zIndex = 14;
+    s.mot.innerHTML = i ? `<h2>${s.t}</h2><p>${s.a}. ${s.type}.</p><p class="indice">${s.c}. <button data-film="${s.id}">Voir les images</button></p>` : `<h1>Axel</h1><p>Chef opérateur, assistant caméra et réalisateur.<br>Clips et films, à Lille.</p><p class="indice">Fais défiler pour avancer</p>`;
+    scene.append(s.mot);
+  });
+  /* Perspective : à l'arrêt, un film est à la distance 1 ; le suivant est à 1 + E. */
+  const E = 2.3, PAR = 3;
+  let W, H, bw, bh, a, cy, sol, monte, p = 0, demande = 0, actif = -1;
+  function taille() {
+    W = innerWidth; H = pas.firstChild.offsetHeight;
+    const d = Math.min(devicePixelRatio || 1, 2);
+    toile.width = W * d; toile.height = innerHeight * d; x.setTransform(d, 0, 0, d, 0, 0);
+    bw = Math.min(W * .9, H * .62 * 16 / 9); bh = bw * 9 / 16;
+    const haut = W < H; cy = H * (haut ? .47 : .43);
+    a = bw * .56; sol = bh * .5 + H * .05; monte = haut ? bh * .5 + H * .2 : bh * .5 + H * .1;
+    S.forEach(s => { if (!s.el) return; const w = Math.min(bw, bh * (haut ? 1.34 : 1.12) * s.r), h = w / s.r;
+      Object.assign(s.el.style, { width: w + 'px', height: h + 'px', marginLeft: -w / 2 + 'px', top: cy - h / 2 + 'px' }); });
+    dessine();
+  }
+  function arche(k, f = 1) { /* ouverture en arc brisé, à l'échelle k */
+    const l = a * k * f, c = W / 2, n = cy + bh * .14 * k, t = cy - monte * k * (f * .5 + .5) - (f - 1) * a * k * .5, b = cy + sol * k;
+    x.moveTo(c - l, b); x.lineTo(c - l, n);
+    x.bezierCurveTo(c - l, n - (n - t) * .55, c - l * .55, t + (n - t) * .22, c, t);
+    x.bezierCurveTo(c + l * .55, t + (n - t) * .22, c + l, n - (n - t) * .55, c + l, n);
+    x.lineTo(c + l, b);
+  }
+  const mix = (v, m, base) => `rgb(${v.map((q, i) => Math.round(Math.min(255, q * m + base[i])))})`;
+  function lumiere(z) { /* chaque film éclaire les arcs autour de lui */
+    let r = [0, 0, 0];
+    S.forEach((s, i) => { const d = z - (i * E + 1), f = Math.exp(-d * d * (d > 0 ? 2.2 : .75)) * (i ? 1 : .5); r = r.map((q, j) => q + s.g[j] * f); });
+    return r;
+  }
+  function dessine() {
+    demande = 0;
+    p = Math.max(0, Math.min(S.length - 1, scrollY / H));
+    const cam = p * E, HH = innerHeight;
+    x.fillStyle = '#050506'; x.fillRect(0, 0, W, HH);
+    const pasZ = E / PAR, prem = Math.ceil((cam + .16) / pasZ), dern = prem + 15;
+    for (let n = dern; n >= prem; n--) {
+      const z = n * pasZ + (1 % pasZ), d = z - cam; if (d < .16) continue;
+      const k = 1 / d, brume = Math.exp(-d * .3), l = lumiere(z), b = cy + sol * k;
+      x.beginPath(); x.rect(0, 0, W, HH); arche(k); x.closePath();
+      x.fillStyle = mix(l, .2 * brume, [9 * brume + 4, 9 * brume + 4, 10 * brume + 4]); x.fill('evenodd');
+      if (b < HH) { const q = x.createLinearGradient(0, b, 0, Math.min(HH, b + H * .3));
+        q.addColorStop(0, mix(l, .34 * brume, [6, 6, 7])); q.addColorStop(1, mix(l, .06, [5, 5, 6])); x.fillStyle = q; x.fillRect(0, b, W, HH - b); }
+      [[1, .85, 2.2], [1.035, .4, 1], [1.075, .55, 1.4], [1.16, .22, 1]].forEach(([f, o, e]) => {
+        x.beginPath(); arche(k, f); x.strokeStyle = mix(l, o * brume, [34 * brume * o + 6, 33 * brume * o + 6, 31 * brume * o + 6]); x.lineWidth = Math.max(.6, e * Math.min(2.4, k)); x.stroke(); });
+    }
+    S.forEach((s, i) => {
+      const d = i * E + 1 - cam, k = 1 / Math.max(.2, d), prox = Math.abs(p - i);
+      if (s.el) {
+        const o = d < .92 ? Math.max(0, (d - .5) / .42) : Math.max(0, Math.min(1, 1.5 - (d - 1) / E * .75));
+        s.el.style.visibility = o > .01 ? 'visible' : 'hidden'; s.el.style.opacity = o;
+        s.el.style.transform = `scale(${k})`; s.el.style.pointerEvents = prox < .5 ? 'auto' : 'none';
+      }
+      const m = Math.max(0, 1 - prox * 3.2); s.mot.style.opacity = m; s.mot.style.visibility = m > .01 ? 'visible' : 'hidden';
+    });
+    const n = Math.round(p);
+    if (n !== actif) { actif = n; [...cotes.children].forEach((c, i) => c.classList.toggle('on', i === n));
+      S.forEach((s, i) => s.el && jouer(s.el.firstChild, i === n)); }
+  }
+  addEventListener('scroll', () => { if (!demande) demande = requestAnimationFrame(dessine); }, { passive: true });
+  addEventListener('resize', taille);
+  addEventListener('keydown', e => { const s = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!s || fiche.open || scrollY > (S.length - .5) * H) return; e.preventDefault(); scrollTo({ top: Math.max(0, Math.round(p) + s) * H, behavior: calme ? 'auto' : 'smooth' }); });
+  document.querySelectorAll('.haut a,.cotes a').forEach(l => l.addEventListener('click', e => { e.preventDefault();
+    document.querySelector(l.getAttribute('href')).scrollIntoView({ behavior: calme ? 'auto' : 'smooth' }); }));
+  taille();
+  /* L'aimantation s'active une fois la page construite, sinon le navigateur s'ouvre sur la fin. */
+  const ancre = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (ancre) ancre.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' });
+  document.documentElement.classList.add('pret');
+  dessine();
+}
+</script>
+</body>
+</html>
