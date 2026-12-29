@@ -107,7 +107,14 @@ section { padding-block: 80px; border-top: 3px double var(--line); }
 .wide { margin: 36px 0 0; }
 .wide img { display: block; width: 100%; height: auto; border: 3px double var(--line-strong); }
 .wide figcaption { margin-top: 10px; }
-.vizs { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.duo { margin-top: 36px; }
+.duo .stills { width: 100%; }
+.viz.duo video { aspect-ratio: 4 / 3; }
+.viz.duo h3 { font-size: clamp(44px, 6vw, 68px); margin-top: 24px; }
+.duo .pitch { margin-top: 12px; }
+.viz.duo .more { margin-top: 16px; }
+.vizs { list-style: none; margin: 72px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 20px; }
 .vizs li { width: calc((100% - 40px) / 3); }
 .vizs:has(> :nth-child(4):last-child) li { width: calc((100% - 20px) / 2); }
 .viz { display: block; text-decoration: none; }
@@ -162,6 +169,7 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   .mosaic > :first-child { grid-area: span 1 / span 2; height: auto; }
   .film article + article { margin-top: 76px; }
   .stills .label { font-size: 11px; letter-spacing: .04em; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
   .vizs li, .vizs:has(> :nth-child(4):last-child) li { width: 100%; }
   .kit .axis { gap: 0 16px; }
   .posts .axis { grid-template-columns: minmax(0, 1fr); }
@@ -246,7 +254,15 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
   <section id="visualizers">
     <h2>Visualizers</h2>
     <p class="pitch">Réalisation, cadre, montage, étalonnage&nbsp;: tout est fait par moi, de A à Z.</p>
-    <figure class="wide"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 1120px) calc(100vw - 38px), 1082px" loading="lazy" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
+    <a class="viz duo" href="https://www.instagram.com/reel/DemfYjfNLxd/" target="_blank" rel="noopener">
+      <div class="stills mosaic">
+        <video src="videos/larme-de-ghast.mp4" poster="images/larme-de-ghast.jpg" width="960" height="720" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <img src="images/larme-de-ghast-1.jpg" loading="lazy" decoding="async" width="800" height="600" alt="Gros plan sur un œil bleu, dans l'ombre d'une capuche">
+        <img src="images/larme-de-ghast-2.jpg" loading="lazy" decoding="async" width="800" height="600" alt="Gros plan sur un œil brun, dans une lumière chaude">
+      </div>
+      <h3>Larme de Ghast</h3><span class="by label">Altaïr feat. AÏXI</span>
+      <p class="pitch">Deux points de vue, dans le texte comme à l'image. Des frères, mais ennemis.</p>
+      <span class="more label">Voir sur Instagram</span></a>
     <ul class="vizs">
       <li><a class="viz" href="https://www.instagram.com/reel/Ddy8lc4RhjK/" target="_blank" rel="noopener">
         <video src="videos/quete-du-graal.mp4" poster="images/quete-du-graal.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -261,6 +277,15 @@ footer { padding-block: 28px 36px; border-top: 3px double var(--line); display: 
         <video src="videos/lezard.mp4" poster="images/lezard.jpg" width="960" height="540" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <h3>Lézard</h3><span class="by label">Altaïr</span><span class="more label">Voir sur Instagram</span></a></li>
     </ul>
+  </section>
+
+  <section id="photogrammes">
+    <h2>Photogrammes</h2>
+    <figure class="wide"><img src="images/lezard-station.jpg" srcset="images/lezard-station-800.jpg 800w, images/lezard-station.jpg 1920w" sizes="(max-width: 1120px) calc(100vw - 38px), 1082px" loading="lazy" decoding="async" width="1920" height="1080" alt="Altaïr debout sous l'auvent d'une station-service abandonnée, envahie par les herbes"><figcaption class="label">Lézard, Altaïr</figcaption></figure>
+    <div class="pair">
+      <figure class="wide"><img src="images/condamne-salon.jpg" srcset="images/condamne-salon-800.jpg 800w, images/condamne-salon.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 550px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr assis sur un tapis, vu de haut, micro en main, entouré d'une guitare verte, d'une platine et d'une table de mixage"><figcaption class="label">Condamné, Altaïr</figcaption></figure>
+      <figure class="wide"><img src="images/quete-du-graal-foret.jpg" srcset="images/quete-du-graal-foret-800.jpg 800w, images/quete-du-graal-foret.jpg 1600w" sizes="(max-width: 640px) calc(100vw - 38px), 550px" loading="lazy" decoding="async" width="1600" height="900" alt="Altaïr de profil au bord d'un étang, en forêt, dans une trouée de lumière"><figcaption class="label">Quête du graal, Altaïr</figcaption></figure>
+    </div>
   </section>
 
   <section id="postes">
